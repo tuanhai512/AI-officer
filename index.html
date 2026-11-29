@@ -303,7 +303,7 @@ demoButton.onclick=()=>{
 const marker=new T.Vector3();
 function draw(time){
  for(const [i,a] of actors.entries()){
-  if(a.move){const p=Math.min(1,(time-a.move.start)/3600), segments=a.move.route.length-1,k=Math.min(segments-1,Math.floor(p*segments)), f=p*segments-k;
+  if(a.move){const p=Math.max(0,Math.min(1,(time-a.move.start)/3600)), segments=a.move.route.length-1,k=Math.min(segments-1,Math.floor(p*segments)), f=p*segments-k;
    const [x,z]=a.move.route[k], [nx,nz]=a.move.route[k+1];a.figure.position.set(T.MathUtils.lerp(x,nx,f),0,T.MathUtils.lerp(z,nz,f));if(nx!==x||nz!==z)a.figure.rotation.y=Math.atan2(nx-x,nz-z);
    a.feet.forEach((foot,j)=>foot.position.z=.14*Math.sin(time/75+j*Math.PI));if(p===1){a.move=null;a.figure.rotation.y=0;a.feet.forEach(foot=>foot.position.z=0)}
   }
@@ -321,5 +321,6 @@ function draw(time){
 view.classList.add('ready');position();resize();requestAnimationFrame(draw);
 for(const m of state.meetings.filter(m=>m.status==='Đang họp'))document.dispatchEvent(new CustomEvent('office-meeting',{detail:{id:m.id,members:m.team,open:true}}));
 </script></html>
+
 
 

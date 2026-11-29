@@ -183,19 +183,26 @@ import * as T from 'https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.modul
 const view=document.getElementById('office3d'),canvas=view.querySelector('canvas');
 const gpu=new T.WebGLRenderer({canvas,antialias:true});
 gpu.setPixelRatio(Math.min(devicePixelRatio,2));gpu.shadowMap.enabled=true;gpu.shadowMap.type=T.PCFSoftShadowMap;
-const room=new T.Scene();room.background=new T.Color(0xf1f3f7);
+const room=new T.Scene();room.background=new T.Color(0xf1e6d1);
 const camera=new T.PerspectiveCamera(38,1,.1,110), aim=new T.Vector3(0,.25,0);
 room.add(new T.HemisphereLight(0xffffff,0xadb4ca,2.15));
 const sun=new T.DirectionalLight(0xfffaf2,2.2);sun.position.set(-6,11,3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13});sun.shadow.normalBias=.028;sun.shadow.bias=-.0003;room.add(sun);
 const material=color=>new T.MeshStandardMaterial({color,roughness:.68});
-const white=material(0xf8f9fa),leg=material(0xbfc5ce), screen=material(0x556274), lightScreen=material(0xcde6fe);
+const white=material(0xeac394),leg=material(0xb48257), screen=material(0x556274), lightScreen=material(0xcde6fe);
 function mesh(parent,geometry,mat,x,y,z){const m=new T.Mesh(geometry,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 const box=(p,w,h,d,m,x,y,z)=>mesh(p,new T.BoxGeometry(w,h,d),m,x,y,z);
 const ball=(p,r,m,x,y,z)=>mesh(p,new T.SphereGeometry(r,24,16),m,x,y,z);
-box(room,17,.19,12,white,0,-.12,0);
-const grid=new T.GridHelper(20,20,0xe0e4eb,0xe0e4eb);grid.position.y=-.021;room.add(grid);
-const border=material(0x537df3);
+box(room,17,.24,12,material(0xe8c99e),0,-.145,0);
+const tileA=material(0xf6edcf),tileB=material(0xece4c0),tileGreen=material(0x99b48a);
+const tileGroups=[new T.InstancedMesh(new T.BoxGeometry(.665,.012,.655),tileA,225),new T.InstancedMesh(new T.BoxGeometry(.665,.012,.655),tileB,225),new T.InstancedMesh(new T.BoxGeometry(.14,.008,.14),tileGreen,225)];
+const tilePose=new T.Object3D(), tileIndex=[0,0,0];
+for(let x=0;x<25;x++)for(let z=0;z<18;z++){
+ const group=(x+z)%2;tilePose.position.set((x-12)*.67,-.018,(z-8.5)*.66);tilePose.rotation.y=0;tilePose.updateMatrix();tileGroups[group].setMatrixAt(tileIndex[group]++,tilePose.matrix);
+ if(group===0){tilePose.position.y=-.009;tilePose.rotation.y=Math.PI/4;tilePose.updateMatrix();tileGroups[2].setMatrixAt(tileIndex[2]++,tilePose.matrix)}
+}
+for(const group of tileGroups){group.receiveShadow=true;group.instanceMatrix.needsUpdate=true;room.add(group)}
+const border=material(0xa97351);
 for(const x of [-8.45,8.45])box(room,.055,.025,12,border,x,0,0);
 for(const z of [-6,6])box(room,17,.025,.055,border,0,0,z);
 const colors3d=[0xe54e49,0x4d8ff1,0x35a971,0xb96ddd,0xe6ab16,0x35a9b8];
@@ -217,7 +224,7 @@ function desk(x,z,i){
  box(room,.66,.13,.65,leg,x+.8,.49,z+.7);
  box(room,.66,.55,.1,cobalt,x+.8,.71,z+1.02);
  box(room,.1,.42,.1,leg,x+.8,.22,z+.7);
- if(i%2===0){box(room,.25,.32,.23,white,x-.83,1.08,z-.2);ball(room,.16,material(0xbecabd),x-.83,1.32,z-.2)}
+ if(i%2===0){box(room,.25,.32,.23,material(0xebd5aa),x-.83,1.08,z-.2);ball(room,.16,material(0xbecabd),x-.83,1.32,z-.2)}
 }
 const labels=view.querySelector('.labels'),actors=[];
 function agent(i,x,z){
@@ -242,12 +249,30 @@ function agent(i,x,z){
 }
 home.forEach(([x,z],i)=>{desk(x,z,i);agent(i,x-1.37,z+.64)});
 
-const wall=material(0xe2e8ef), wood=material(0xc2a384), green=material(0x73a47e), pot=material(0xe8d1bb);
-box(room,16.8,.68,.13,wall,0,.34,-5.87);
-box(room,.13,.68,11.6,wall,-8.3,.34,0);
-for(const x of [-6,-2,2,6]){box(room,2.45,1.4,.07,material(0xd6eafb),x,1.43,-5.86);box(room,.04,1.4,.09,white,x,1.43,-5.78);box(room,2.45,.045,.09,white,x,1.43,-5.78)}
+const wall=material(0x9bbf9b), wood=material(0xc58f56), green=material(0x74a44e), pot=material(0xe0bc8f);
+const trimCream=material(0xf9e4bb), glass=material(0xb0d4ca), darkMint=material(0x759e78);
+box(room,16.8,1.03,.16,wall,0,.515,-5.87);
+box(room,.16,1.03,11.6,wall,-8.3,.515,0);
+box(room,16.8,.11,.21,trimCream,0,1.05,-5.87);
+box(room,.21,.11,11.6,trimCream,-8.3,1.05,0);
+box(room,16.8,.22,.16,wall,0,.11,5.87);
+box(room,.16,.22,11.6,wall,8.3,.11,0);
+for(const x of [-6,-2,2,6]){
+ box(room,2.48,1.1,.1,wood,x,1.62,-5.86);
+ box(room,2.26,.93,.11,glass,x,1.63,-5.81);
+ for(const d of [-.73,0,.73])box(room,.048,.92,.14,wood,x+d,1.63,-5.81);
+ box(room,2.3,.047,.15,wood,x,1.62,-5.8);
+ box(room,2.59,.1,.26,trimCream,x,1.09,-5.77);
+}
+box(room,1.22,1.43,.16,wood,7.37,.72,5.86);
+box(room,.94,.92,.17,glass,7.37,.9,5.77);
+box(room,.05,.92,.19,wood,7.37,.9,5.73);
+box(room,1.19,.10,.64,darkMint,7.37,1.51,6.06);
+for(let n=0;n<5;n++)box(room,.115,.11,.64,trimCream,6.9+n*.235,1.51,6.06);
+box(room,17.35,.13,.82,material(0xd8c3a2),0,-.18,6.37);
+for(const z of [-4.8,-2.1,1.7,4.45]){box(room,.17,.74,.085,wood,-8.19,.62,z);box(room,.12,.53,.63,trimCream,-8.18,.65,z);}
 function plant(x,z){mesh(room,new T.CylinderGeometry(.23,.17,.37,14),pot,x,.185,z);for(const [dx,y,dz] of [[0,.52,0],[.12,.72,.07],[-.12,.68,-.04]])ball(room,.16,green,x+dx,y,z+dz)}
-for(const [x,z] of [[-7.7,-4.8],[7.3,-4.65],[7.35,4.8],[-7.55,4.85]])plant(x,z);
+for(const [x,z] of [[-7.7,-4.8],[7.3,-4.65],[7.35,4.8],[-7.55,4.85],[7.78,6.26],[5.94,6.30]])plant(x,z);
 box(room,3.2,.025,3.4,material(0xc0ded9),-6.85,.022,0);
 box(room,1.18,.14,2.6,wood,-6.7,.69,0);
 for(const z of [-.89,.89])box(room,.13,.61,.76,leg,-6.7,.32,z);
@@ -266,7 +291,7 @@ box(room,.98,.32,.54,wood,6.86,.17,1.31);
 box(room,.28,.045,.19,cobalt,6.76,.36,1.31);
 const meetingTag=document.createElement('span');meetingTag.className='agent3d';meetingTag.textContent='Phòng họp';labels.append(meetingTag);
 
-let az=.53,el=.58,dist=22,drag=null;
+let az=.66,el=.77,dist=22,drag=null;
 function position(){camera.position.set(Math.sin(az)*Math.cos(el)*dist,Math.sin(el)*dist+1,Math.cos(az)*Math.cos(el)*dist);camera.lookAt(aim)}
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();gpu.setSize(w,h,false)}
 new ResizeObserver(resize).observe(view);
@@ -277,7 +302,7 @@ function zoom(delta){dist=T.MathUtils.clamp(dist+delta,9,32);position()}
 canvas.addEventListener('wheel',e=>{if(!e.ctrlKey)e.preventDefault();else return;zoom(e.deltaY*.016)},{passive:false});
 view.querySelector('[data-zoom="in"]').onclick=()=>zoom(-2);
 view.querySelector('[data-zoom="out"]').onclick=()=>zoom(2);
-view.querySelector('[data-zoom="reset"]').onclick=()=>{az=.53;el=.58;dist=22;position()};
+view.querySelector('[data-zoom="reset"]').onclick=()=>{az=.66;el=.77;dist=22;position()};
 document.addEventListener('office-walk',e=>{
  const a=actors[names.indexOf(e.detail.from)],b=actors[names.indexOf(e.detail.to)];if(!a||!b||a===b||a.meeting)return;
  a.move={start:performance.now(),route:[[a.x,a.z],[a.x,0],[b.x,0],[b.x,b.z],[b.x,0],[a.x,0],[a.x,a.z]]};

@@ -137,13 +137,21 @@ function organizeMeetings(){
 }
 function renderMeetings(){
  const existing=new Set([...$('meetings').querySelectorAll('details[open]')].map(e=>e.dataset.meeting));
- $('meetings').innerHTML=state.meetings.slice().reverse().map(m=>'<details data-meeting="'+safe(m.id)+'" '+(existing.has(m.id)?'open':'')+'><summary>'+safe(get(m.task)?.title)+' '+badge(m.status)+'</summary><p>'+safe(m.team.join(' · '))+'</p><ol>'+m.agenda.map(a=>'<li>'+safe(a)+'</li>').join('')+'</ol>'+(m.status==='Đã họp'?'<pre>'+safe(m.notes)+'</pre>':'<label>Kết luận và bước tiếp theo<textarea class="minutes"></textarea></label><button type="button" class="action" data-close-meeting>Lưu biên bản và kết thúc</button>')+'</details>').join('')||'<p>Chưa có cuộc họp.</p>';
+ $('meetings').innerHTML=state.meetings.slice().reverse().map(m=>'<details data-meeting="'+safe(m.id)+'" '+(existing.has(m.id)?'open':'')+'><summary>'+safe(get(m.task)?.title)+' '+badge(m.status)+'</summary><p>'+safe(m.team.join(' · '))+'</p><ol>'+m.agenda.map(a=>'<li>'+safe(a)+'</li>').join('')+'</ol>'+(m.status==='Đã họp'?'<pre>'+safe(m.notes)+'</pre>':(m.status==='Đã lên lịch'?'<button type="button" class="action" data-start-meeting>Bắt đầu họp 3D</button>':'')+'<label>Kết luận và bước tiếp theo<textarea class="minutes"></textarea></label><button type="button" class="action" data-close-meeting>Lưu biên bản và kết thúc</button>')+'</details>').join('')||'<p>Chưa có cuộc họp.</p>';
 }
 $('meetings').onclick=e=>{
+ const start=e.target.closest('[data-start-meeting]');
+ if(start){
+  const row=start.closest('details'),m=state.meetings.find(v=>v.id===row.dataset.meeting);
+  if(state.meetings.some(v=>v.id!==m.id&&v.status==='Đang họp')){alert('Phòng đang có cuộc họp.');return}
+  m.status='Đang họp';save('Bắt đầu họp · '+get(m.task)?.title);
+  document.dispatchEvent(new CustomEvent('office-meeting',{detail:{id:m.id,members:m.team,open:true}}));
+  $('office3d').scrollIntoView({block:'start'});return;
+ }
  if(!e.target.closest('[data-close-meeting]'))return;
  const row=e.target.closest('details'),m=state.meetings.find(v=>v.id===row.dataset.meeting),notes=row.querySelector('.minutes').value.trim();
  if(!notes){alert('Nhập kết luận trước khi kết thúc họp.');return}
- m.notes=notes;m.status='Đã họp';save('Đã lưu biên bản · '+get(m.task)?.title);
+ m.notes=notes;m.status='Đã họp';document.dispatchEvent(new CustomEvent('office-meeting',{detail:{id:m.id,members:m.team,open:false}}));save('Đã lưu biên bản · '+get(m.task)?.title);
 };
 function renderExchange(){
  const task=$('exchangeTask'),selected=task.value;
@@ -211,16 +219,39 @@ function agent(i,x,z){
  const head=ball(figure,.45,color,0,1.17,0);head.scale.set(1,.94,.91);
  for(const a of [-.124,.124])ball(figure,.024,dark,a,1.158,.386);
  const torso=mesh(figure,new T.CapsuleGeometry(.228,.22,5,16),color,0,.59,0);torso.scale.z=.81;
- box(figure,.16,.11,.035,trim,0,.76,.168);
+ const jacket=material([0x364054,0x4f67a6,0xf7fafb,0xad4d8c,0x3f6d9b,0xad7328][i]);
+ torso.material=jacket;
+ box(figure,.18,.10,.037,trim,0,.76,.174);
+ if(i<2||i===5)box(figure,.042,.17,.033,color,0,.685,.198);
+ else if(i===2||i===4)box(figure,.10,.06,.035,color,.106,.665,.17);
+ else for(const y of [.51,.58])box(figure,.35,.023,.025,trim,0,y,.164);
+ const mouth=ball(figure,.046,dark,0,1.058,.40);mouth.scale.set(1,.28,.30);
+ const brows=[-.125,.125].map(x=>box(figure,.073,.014,.025,dark,x,1.23,.391));
  const feet=[];
- for(const side of [-1,1]){const arm=mesh(figure,new T.CapsuleGeometry(.071,.2,4,10),color,side*.27,.6,0);arm.rotation.z=side*.28;
+ for(const side of [-1,1]){const arm=mesh(figure,new T.CapsuleGeometry(.071,.2,4,10),color,side*.27,.6,0);arm.material=jacket;arm.rotation.z=side*.28;
  feet.push(mesh(figure,new T.CapsuleGeometry(.09,.17,5,12),color,side*.117,.22,0))}
  const tag=document.createElement('span');tag.className='agent3d';labels.append(tag);
- actors.push({figure,feet,tag,x,z,move:null});
+ actors.push({figure,feet,tag,x,z,move:null,mouth,brows,meeting:null});
 }
 home.forEach(([x,z],i)=>{desk(x,z,i);agent(i,x-1.37,z+.64)});
-box(room,2,.16,1.15,white,-6.6,.78,.06);
-for(const x of [-7.3,-5.9])box(room,.13,.74,.92,leg,x,.38,.06);
+
+const wall=material(0xe2e8ef), wood=material(0xc2a384), green=material(0x73a47e), pot=material(0xe8d1bb);
+box(room,16.8,.68,.13,wall,0,.34,-5.87);
+box(room,.13,.68,11.6,wall,-8.3,.34,0);
+for(const x of [-6,-2,2,6]){box(room,2.45,1.4,.07,material(0xd6eafb),x,1.43,-5.86);box(room,.04,1.4,.09,white,x,1.43,-5.78);box(room,2.45,.045,.09,white,x,1.43,-5.78)}
+function plant(x,z){mesh(room,new T.CylinderGeometry(.23,.17,.37,14),pot,x,.185,z);for(const [dx,y,dz] of [[0,.52,0],[.12,.72,.07],[-.12,.68,-.04]])ball(room,.16,green,x+dx,y,z+dz)}
+for(const [x,z] of [[-7.7,-4.8],[7.3,-4.65],[7.35,4.8],[-7.55,4.85]])plant(x,z);
+box(room,3.2,.025,3.4,material(0xc0ded9),-6.85,.022,0);
+box(room,1.18,.14,2.6,wood,-6.7,.69,0);
+for(const z of [-.89,.89])box(room,.13,.61,.76,leg,-6.7,.32,z);
+for(const x of [-7.65,-5.73])for(const z of [-.87,0,.87]){
+ box(room,.46,.12,.44,leg,x,.34,z);box(room,.12,.42,.44,white,x+(x< -6.7?-.23:.23),.48,z);
+}
+box(room,.06,1.08,2.5,white,-8.15,1.06,0);
+box(room,.018,.035,1.64,material(0x79a8ca),-8.11,1.25,0);
+box(room,.018,.035,1.12,material(0x90b493),-8.11,.99,-.22);
+const meetingTag=document.createElement('span');meetingTag.className='agent3d';meetingTag.textContent='Phòng họp';labels.append(meetingTag);
+
 let az=.53,el=.58,dist=22,drag=null;
 function position(){camera.position.set(Math.sin(az)*Math.cos(el)*dist,Math.sin(el)*dist+1,Math.cos(az)*Math.cos(el)*dist);camera.lookAt(aim)}
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();gpu.setSize(w,h,false)}
@@ -234,23 +265,39 @@ view.querySelector('[data-zoom="in"]').onclick=()=>zoom(-2);
 view.querySelector('[data-zoom="out"]').onclick=()=>zoom(2);
 view.querySelector('[data-zoom="reset"]').onclick=()=>{az=.53;el=.58;dist=22;position()};
 document.addEventListener('office-walk',e=>{
- const a=actors[names.indexOf(e.detail.from)],b=actors[names.indexOf(e.detail.to)];if(!a||!b||a===b)return;
+ const a=actors[names.indexOf(e.detail.from)],b=actors[names.indexOf(e.detail.to)];if(!a||!b||a===b||a.meeting)return;
  a.move={start:performance.now(),route:[[a.x,a.z],[a.x,0],[b.x,0],[b.x,b.z],[b.x,0],[a.x,0],[a.x,a.z]]};
+});
+document.addEventListener('office-meeting',e=>{
+ const {members,id,open}=e.detail;
+ const seats=[[-7.66,-.87],[-5.72,-.87],[-7.66,0],[-5.72,0],[-7.66,.87],[-5.72,.87]];
+ for(const [i,name] of members.entries()){
+  const a=actors[names.indexOf(name)];if(!a||(!open&&a.meeting!==id))continue;
+  const [x,z]=open?seats[i]:[a.x,a.z];
+  a.meeting=open?id:null;
+  a.move={start:performance.now(),single:true,route:[[a.figure.position.x,a.figure.position.z],[a.figure.position.x,0],[x,0],[x,z]]};
+ }
 });
 const marker=new T.Vector3();
 function draw(time){
  for(const [i,a] of actors.entries()){
-  if(a.move){const p=Math.min(1,(time-a.move.start)/3600), k=Math.min(5,Math.floor(p*6)), f=p*6-k;
+  if(a.move){const p=Math.min(1,(time-a.move.start)/3600), segments=a.move.route.length-1,k=Math.min(segments-1,Math.floor(p*segments)), f=p*segments-k;
    const [x,z]=a.move.route[k], [nx,nz]=a.move.route[k+1];a.figure.position.set(T.MathUtils.lerp(x,nx,f),0,T.MathUtils.lerp(z,nz,f));if(nx!==x||nz!==z)a.figure.rotation.y=Math.atan2(nx-x,nz-z);
    a.feet.forEach((foot,j)=>foot.position.z=.14*Math.sin(time/75+j*Math.PI));if(p===1){a.move=null;a.figure.rotation.y=0;a.feet.forEach(foot=>foot.position.z=0)}
   }
   const badge=document.querySelector('[data-room="'+i+'"] .badge')?.textContent||'Đang rảnh';
-  const label=names[i]+' · '+badge;if(a.tag.textContent!==label)a.tag.textContent=label;
+  const mood=a.meeting?'Đang họp':badge;
+  a.mouth.scale.y=mood==='Đang họp'?.83:mood==='Đang làm'?.18:.34;
+  a.brows[0].rotation.z=mood==='Đang làm'?-.25:mood==='Chờ duyệt'?.28:0;a.brows[1].rotation.z=-a.brows[0].rotation.z;
+  const label=names[i]+' · '+mood;if(a.tag.textContent!==label)a.tag.textContent=label;
   marker.copy(a.figure.position);marker.y=1.8;marker.project(camera);
   a.tag.style.left=(marker.x*.5+.5)*100+'%';a.tag.style.top=(-marker.y*.5+.5)*100+'%';
  }
+ marker.set(-6.7,1.55,0).project(camera);meetingTag.style.left=(marker.x*.5+.5)*100+'%';meetingTag.style.top=(-marker.y*.5+.5)*100+'%';
  gpu.render(room,camera);requestAnimationFrame(draw);
 }
 view.classList.add('ready');position();resize();requestAnimationFrame(draw);
+for(const m of state.meetings.filter(m=>m.status==='Đang họp'))document.dispatchEvent(new CustomEvent('office-meeting',{detail:{id:m.id,members:m.team,open:true}}));
 </script></html>
+
 

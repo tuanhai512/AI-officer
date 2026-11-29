@@ -20,11 +20,11 @@
 .room .doll{left:calc(51% - 38px);bottom:30px!important;z-index:3}.doll .head{background:radial-gradient(ellipse at 28% 18%,#fff6 0%,transparent 50%),linear-gradient(130deg,#ffdfc4,#d99c82 85%)}.doll .hair{display:block;background:var(--hair);height:18px}.doll .feet{background:#35364d;box-shadow:16px 0 #35364d}.collar{position:absolute;left:7px;top:1px;width:16px;height:13px;background:#fff3ea;clip-path:polygon(0 0,100% 0,69% 80%,50% 40%,31% 80%)}
 [data-room="0"] .body,[data-uniform="0"] .body{background:#343752}[data-room="0"] .collar:after,[data-uniform="0"] .collar:after{content:'';position:absolute;inset:0 6px;background:#c35270}[data-room="2"] .body,[data-uniform="2"] .body{background:linear-gradient(130deg,#fff,#b0d9d6)}[data-room="3"] .body,[data-uniform="3"] .body{background:repeating-linear-gradient(180deg,#b54577 0 4px,#e4769d 5px 6px)}[data-room="4"] .collar,[data-uniform="4"] .collar{background:#afcaff;clip-path:polygon(0 0,100% 0,86% 33%,57% 33%,57% 100%,43% 100%,43% 33%,14% 33%)}[data-room="5"] .body,[data-uniform="5"] .body{background:linear-gradient(90deg,#e9d3ae 14%,#926325 15% 85%,#e9d3ae 86%)}.walker .doll{bottom:0!important}
 @media(max-width:570px){.floor{padding:9px 5px;gap:48px 5px}.room{min-height:173px;padding:8px 4px}.room .outfit{font-size:9px}.desk{left:49%!important}.plant{display:none}.room .doll{left:calc(48% - 31px)}}
-#office3d{display:none;position:relative;height:clamp(340px,49vw,620px);border-radius:18px;border:1px solid #ccd2e2;overflow:hidden;background:#f1f3f7;margin-bottom:12px}#office3d.ready{display:block}#office3d canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#office3d canvas:active{cursor:grabbing}.labels{position:absolute;inset:0;pointer-events:none}.agent3d{position:absolute;transform:translate(-50%,-100%);background:#fffffff0;white-space:nowrap;padding:3px 7px;border:1px solid #d9dce6;border-radius:8px;font-size:11px;color:#323854}.camera-buttons{position:absolute;right:12px;bottom:12px;display:flex;gap:5px}.camera-buttons button{background:#fff;color:#292641;padding:6px 10px;border:1px solid #c5c9d5;border-radius:8px;cursor:pointer}#office3d.ready+.floor{display:flex;gap:5px;padding:0;background:none;box-shadow:none;border:0;flex-wrap:wrap}#office3d.ready+.floor:before,#office3d.ready+.floor .room:before,#office3d.ready+.floor .room:after,#office3d.ready+.floor .furnish,#office3d.ready+.floor .room .doll,#office3d.ready+.floor .room small,#office3d.ready+.floor .desk-bubble{display:none}#office3d.ready+.floor .room{min-height:0;background:#fff;border:1px solid #d6d9e8;box-shadow:none;padding:6px 8px;display:flex;align-items:center;gap:5px}#office3d.ready+.floor .badge{position:static;padding:3px 6px;font-size:11px}</style>
+#office3d{display:none;position:relative;height:clamp(340px,49vw,620px);border-radius:18px;border:1px solid #ccd2e2;overflow:hidden;background:#f1f3f7;margin-bottom:12px}#office3d.ready{display:block}#office3d canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#office3d canvas:active{cursor:grabbing}.labels{position:absolute;inset:0;pointer-events:none}.agent3d{position:absolute;transform:translate(-50%,-100%);background:#fffffff0;white-space:nowrap;padding:3px 7px;border:1px solid #d9dce6;border-radius:8px;font-size:11px;color:#323854}.camera-buttons{position:absolute;right:12px;bottom:12px;display:flex;gap:5px}.camera-buttons button{background:#fff;color:#292641;padding:6px 10px;border:1px solid #c5c9d5;border-radius:8px;cursor:pointer}#office3d.ready+.floor{display:flex;gap:5px;padding:0;background:none;box-shadow:none;border:0;flex-wrap:wrap}#office3d.ready+.floor:before,#office3d.ready+.floor .room:before,#office3d.ready+.floor .room:after,#office3d.ready+.floor .furnish,#office3d.ready+.floor .room .doll,#office3d.ready+.floor .room small,#office3d.ready+.floor .desk-bubble{display:none}#office3d.ready+.floor .room{min-height:0;background:#fff;border:1px solid #d6d9e8;box-shadow:none;padding:6px 8px;display:flex;align-items:center;gap:5px}#office3d.ready+.floor .badge{position:static;padding:3px 6px;font-size:11px}.grid{grid-template-columns:minmax(0,1fr) minmax(320px,1.05fr)}.right-desk{position:sticky;top:12px}.io{border:1px solid #e0def0;background:#f8f7ff;border-radius:8px;padding:10px;margin:8px 0}.io pre{margin:5px 0}.io small{display:inline}.right-desk #tasks{max-height:540px;overflow:auto}@media(max-width:770px){.grid{grid-template-columns:1fr}.right-desk{position:static;grid-row:1}}</style>
 <header><b>Trạm Điều Phối AI</b><span>Chế độ thủ công · dữ liệu trình duyệt</span></header>
 <main><h1>Văn phòng điều hành</h1><p id="stats"></p><div class="levels"><span>Chuyên viên thực hiện</span><span>Điều phối duyệt</span><span>Giám đốc duyệt cuối</span></div><section id="office3d" aria-label="Văn phòng 3D"><canvas aria-label="Cảnh 3D. Kéo để xoay và cuộn để thu phóng"></canvas><div class="labels" aria-hidden="true"></div><div class="camera-buttons"><button id="office-demo">Chạy thử cả đội</button><button data-zoom="in" aria-label="Phóng gần">+</button><button data-zoom="out" aria-label="Thu xa">−</button><button data-zoom="reset">Góc mặc định</button></div></section><section class="floor" id="floor" aria-label="Sơ đồ văn phòng"></section>
-<div class="grid"><div class="stack"><section class="panel"><h2>Nhiệm vụ và phê duyệt</h2><label>Bộ lọc<select id="filter"></select></label><div id="tasks"></div></section><section class="panel"><h2>Phòng họp</h2><p class="meta">Lịch họp lập theo tình trạng công việc. Biên bản do người dùng nhập.</p><div id="meetings"></div></section><section class="panel"><h2>Trao đổi giữa các vai trò</h2><form id="exchange"><label>Nhiệm vụ<select id="exchangeTask" name="task" required></select></label><label>Người gửi<select id="exchangeFrom" name="from" required></select></label><label>Người nhận<select id="exchangeTo" name="to" required></select></label><label>Nội dung<textarea name="body" required maxlength="4000"></textarea></label><button class="action">Gửi trao đổi</button></form><div id="messages" aria-live="polite"></div></section><section class="panel"><h2>Nhật ký văn phòng</h2><div id="log"></div></section></div>
-<div class="stack"><section class="panel"><h2>Giao nhiệm vụ</h2><form id="assign"><label>Mục tiêu<textarea name="title" required></textarea></label><label>Checklist (mỗi dòng một mục)<textarea name="checklist" placeholder="Ví dụ: Kiểm tra nguồn"></textarea></label><label>Chuyên viên<select name="role" id="owner"></select></label><label>Việc cần hoàn thành trước<select multiple name="deps" id="deps"></select></label><label>Ghi chú liên quan<select multiple name="refs" id="refs"></select></label><button class="action">Giao việc</button></form></section><section class="panel"><h2>Kho kiến thức</h2><form id="knowledge"><label>Tiêu đề<input name="title" required></label><label>Kết luận<textarea name="body" required></textarea></label><label>Nguồn<input name="source"></label><button class="action">Lưu ghi chú</button></form><div id="notes"></div></section></div></div></main>
+<div class="grid"><div class="stack"><section class="panel"><h2>Phòng họp</h2><p class="meta">Lịch họp lập theo tình trạng công việc. Biên bản do người dùng nhập.</p><div id="meetings"></div></section><section class="panel"><h2>Trao đổi giữa các vai trò</h2><form id="exchange"><label>Nhiệm vụ<select id="exchangeTask" name="task" required></select></label><label>Người gửi<select id="exchangeFrom" name="from" required></select></label><label>Người nhận<select id="exchangeTo" name="to" required></select></label><label>Nội dung<textarea name="body" required maxlength="4000"></textarea></label><button class="action">Gửi trao đổi</button></form><div id="messages" aria-live="polite"></div></section><section class="panel"><h2>Nhật ký văn phòng</h2><div id="log"></div></section></div>
+<div class="stack right-desk"><section class="panel"><h2>Giao việc cho Điều phối</h2><form id="assign"><label>Mục tiêu<textarea name="title" required></textarea></label><label>Checklist (mỗi dòng một mục)<textarea name="checklist" placeholder="Ví dụ: Kiểm tra nguồn"></textarea></label><label>Mô hình dự kiến<select name="model"><option>Thủ công</option><option>OpenAI GPT-5</option><option>Claude Sonnet</option><option>Gemini Pro</option><option>Ollama Llama</option></select></label><label>Đầu vào hoặc liên kết tài liệu<textarea name="input"></textarea></label><label>Việc cần hoàn thành trước<select multiple name="deps" id="deps"></select></label><label>Ghi chú liên quan<select multiple name="refs" id="refs"></select></label><button class="action">Gửi Điều phối</button></form></section><section class="panel"><h2>Nhiệm vụ và phê duyệt</h2><label>Bộ lọc<select id="filter"></select></label><button class="action secondary" id="market-report">Lưu báo cáo thị trường 29/11 vào nhiệm vụ</button><div id="tasks"></div></section><section class="panel"><h2>Tài nguyên và kho kiến thức</h2><p class="meta">Lưu liên kết hoặc nội dung tài liệu tại đây và gắn vào nhiệm vụ.</p><form id="knowledge"><label>Tiêu đề<input name="title" required></label><label>Kết luận<textarea name="body" required></textarea></label><label>Nguồn<input name="source"></label><button class="action">Lưu ghi chú</button></form><div id="notes"></div></section></div></div></main>
 <script>
 const names=['Giám đốc','Điều phối','Nghiên cứu','Biên kịch','Dựng video','Phân tích'];
 const outfits=['Vest và cà vạt','Áo blazer','Áo khoác nghiên cứu','Áo len studio','Áo khoác sản xuất','Sơ mi và ghi-lê'];
@@ -41,13 +41,21 @@ state.messages??=[];
 function save(text){organizeMeetings();state.events.push({at:new Date().toISOString(),text});localStorage.setItem(key,JSON.stringify(state));render()}
 const get=id=>state.tasks.find(t=>t.id===id);
 const deps=t=>t.deps||[];
-function stage(t){if(t.status==='Hoàn tất')return 'Đã xong';if(t.status==='Duyệt điều phối'||t.status==='Duyệt giám đốc')return 'Chờ duyệt';if(t.status==='Đang làm')return t.status;if(deps(t).some(id=>get(id)?.status!=='Hoàn tất'))return 'Chờ việc trước';return t.status==='Cần sửa'?t.status:'Sẵn sàng'}
+function stage(t){if(t.status==='Hoàn tất')return 'Đã xong';if(t.status==='Duyệt điều phối'||t.status==='Duyệt giám đốc')return 'Chờ duyệt';if(t.status==='Đang làm')return t.status;if(deps(t).some(id=>get(id)?.status!=='Hoàn tất'))return 'Chờ việc trước';return ['Cần sửa','Chờ điều phối'].includes(t.status)?t.status:'Sẵn sàng'}
 const badge=s=>'<span class="badge" data-s="'+safe(s)+'">'+safe(s)+'</span>';
 const option=(v,label=v)=>'<option value="'+safe(v)+'">'+safe(label)+'</option>';
 const action=(a,label)=>'<button type="button" class="action" data-action="'+a+'">'+label+'</button>';
-$('owner').innerHTML=names.slice(1).map(n=>option(n)).join('');
+
 $('filter').innerHTML=option('','Tất cả phòng')+names.map(n=>option(n)).join('');
 $('filter').onchange=render;
+$('market-report').onclick=()=>{
+ const existing=state.tasks.find(t=>t.reportKey==='market-2026-11-29');
+ $('filter').value='';
+ if(existing){const row=[...$('tasks').querySelectorAll('details')].find(d=>d.dataset.id===existing.id);if(row)row.open=true;return}
+ const report={title:'Phân tích chứng khoán, vàng và chứng chỉ quỹ',input:'Phân tích thị trường Việt Nam ngày 29/11/2026 và đề xuất hướng đầu tư. Giả định minh họa: vốn nhàn rỗi, thời hạn 3–5 năm, rủi ro vừa.',model:'Codex',role:'Phân tích',status:'Duyệt điều phối',id:crypto.randomUUID(),reportKey:'market-2026-11-29',result:"THỊ TRƯỜNG VIỆT NAM — 29/11/2026\nPhạm vi: CK là chứng khoán Việt Nam, CCQ là chứng chỉ quỹ. Dữ liệu chứng khoán chốt phiên 27/11, giá vàng sáng 29/11, số liệu quỹ đến 31/10.\n\n1. Chứng khoán: VN-Index đóng cửa 1.653,90 điểm, +24,22 điểm (+1,49%) phiên 27/11. BSC ghi nhận lực hồi chưa được thanh khoản ủng hộ sau phiên giảm sâu. VNDIRECT xác nhận điểm đóng cửa và cho thấy một số mã vốn hóa lớn đóng góp đáng kể. Một phiên hồi chưa xác lập xu hướng. Với vốn dài hạn, cân nhắc mua từng phần qua quỹ cổ phiếu đa dạng hoặc ETF chỉ số rộng. Theo dõi thanh khoản và độ lan tỏa trước khi tăng tỷ trọng.\nBSC: https://www.bsc.com.vn/Report/ReportFile/16222\nVNDIRECT: https://www.vndirect.com.vn/VIE_Vietnam_Daily_Market_Recap_November-27.pdf\n\n2. Vàng: SJC TP.HCM 131 triệu mua vào / 136 triệu bán ra mỗi lượng. Chênh 5 triệu, khoảng 3,68% giá mua của khách. Nếu chênh giữ nguyên, giá mua lại phải tăng 5 triệu chỉ để hòa vốn. Vàng phù hợp hơn ở vai trò phòng hộ với tỷ trọng nhỏ. So sánh giá mua lại, giá bán, điều kiện thu mua của vàng miếng và vàng nhẫn ở cùng thời điểm trước khi quyết định.\nVietnamNet: https://vietnamnet.vn/gia-vang-hom-nay-29-11-co-tuan-tang-phi-ma-sjc-dat-them-2-5-trieu-2579743.html\n\n3. Chứng chỉ quỹ: Factsheet VCBF 31/10/2026 cho thấy từ đầu năm VCBF-FIF (trái phiếu) +8,08%, VCBF-TBF (cân bằng) -3,36% và VCBF-BCF (cổ phiếu) -9,80%. Đây là ví dụ từ một nhà quản lý, khác ngày với dữ liệu thị trường tháng 11. Năm khoản trái phiếu lớn của FIF chiếm 51,74% NAV, nên cần xét tập trung tổ chức phát hành, chất lượng tín dụng, phí mua lại và thời gian thanh toán. Xem thêm NAV mới nhất, benchmark và mức sụt giảm trước khi chọn bất kỳ quỹ nào.\nVCBF: https://www.vcbf.com/images/2026/ffs_all_vcbf_31-10-26_merge.pdf\n\nHƯỚNG ĐẦU TƯ\nTiền cần trong 12 tháng: ưu tiên tiền mặt/tiền gửi theo kỳ hạn cần sử dụng. Quỹ trái phiếu có rủi ro NAV và thời gian mua lại.\nNếu đã có quỹ dự phòng, đầu tư từ 3–5 năm và chịu được biến động vừa, một ví dụ cho vốn nhàn rỗi là 50% tiền gửi hoặc quỹ trái phiếu được thẩm định, 40% quỹ cổ phiếu/ETF chỉ số rộng, 10% vàng. Có thể chia phần cổ phiếu thành 4–6 đợt. Với vàng, căn cứ chênh giá thực tế trước khi mua. Mức phân bổ chỉ minh họa vì chưa biết thời hạn sử dụng vốn, khoản nợ và mức chịu lỗ của bạn.",checklist:['Xác minh VN-Index','Đối chiếu giá vàng','Đọc báo cáo quỹ','Lập hướng đầu tư'].map(text=>({text,done:true})),deps:[],refs:[]};
+ state.tasks.push(report);save('Nhập báo cáo để Điều phối duyệt · '+report.title);
+ const row=[...$('tasks').querySelectorAll('details')].find(d=>d.dataset.id===report.id);if(row)row.open=true;
+};
 function render(){
  const open=new Set([...$('tasks').querySelectorAll('details[open]')].map(el=>el.dataset.id)), filter=$('filter').value;
  $('stats').textContent=state.tasks.length+' việc · '+state.tasks.filter(t=>stage(t)==='Đang làm').length+' đang làm · '+state.tasks.filter(t=>stage(t)==='Chờ duyệt').length+' chờ duyệt · '+state.tasks.filter(t=>stage(t)==='Đã xong').length+' đã xong';
@@ -61,9 +69,9 @@ function render(){
  $('deps').innerHTML=state.tasks.map(t=>option(t.id,t.title+' · '+stage(t))).join('');
  $('refs').innerHTML=state.notes.map(n=>option(n.id,n.title)).join('');
  let previousStage='';
- $('tasks').innerHTML=state.tasks.filter(t=>!filter||t.role===filter||(filter==='Điều phối'&&t.status==='Duyệt điều phối')||(filter==='Giám đốc'&&t.status==='Duyệt giám đốc')).slice().reverse().sort((a,b)=>['Chờ duyệt','Đang làm','Cần sửa','Sẵn sàng','Chờ việc trước','Đã xong'].indexOf(stage(a))-['Chờ duyệt','Đang làm','Cần sửa','Sẵn sàng','Chờ việc trước','Đã xong'].indexOf(stage(b))).map(t=>{
+ $('tasks').innerHTML=state.tasks.filter(t=>!filter||t.role===filter||(filter==='Điều phối'&&t.status==='Duyệt điều phối')||(filter==='Giám đốc'&&t.status==='Duyệt giám đốc')).slice().reverse().sort((a,b)=>['Chờ duyệt','Đang làm','Cần sửa','Chờ điều phối','Sẵn sàng','Chờ việc trước','Đã xong'].indexOf(stage(a))-['Chờ duyệt','Đang làm','Cần sửa','Chờ điều phối','Sẵn sàng','Chờ việc trước','Đã xong'].indexOf(stage(b))).map(t=>{
   const s=stage(t), review=s==='Chờ duyệt', before=deps(t).map(id=>get(id)).filter(Boolean), refs=state.notes.filter(n=>(t.refs||[]).includes(n.id));
-  let buttons=['Sẵn sàng','Cần sửa'].includes(s)?action('start','Bắt đầu làm'):s==='Đang làm'?action('submit','Gửi Điều phối duyệt'):review?action('approve',t.status==='Duyệt điều phối'?'Duyệt và chuyển Giám đốc':'Duyệt và hoàn tất')+' '+action('return','Trả về sửa'):'';
+  let buttons=s==='Chờ điều phối'?'<label>Chuyên viên nhận việc<select class="route-to">'+names.slice(2).map(n=>option(n)).join('')+'</select></label>'+action('route','Phân công') : ['Sẵn sàng','Cần sửa'].includes(s)?action('start','Bắt đầu làm'):s==='Đang làm'?action('submit','Gửi Điều phối duyệt'):review?action('approve',t.status==='Duyệt điều phối'?'Duyệt và chuyển Giám đốc':'Duyệt và hoàn tất')+' '+action('return','Trả về sửa'):'';
   const heading=previousStage===s?'':'<h3>'+safe(s)+'</h3>';previousStage=s;
   return heading+'<details data-id="'+safe(t.id)+'" '+(open.has(t.id)?'open':'')+'><summary>'+safe(t.title)+' '+badge(s)+'</summary><div class="meta">'+safe(t.role)+(review?' · '+safe(t.status):'')+'</div>'+
    (before.length?'<div class="meta">Phụ thuộc: '+before.map(p=>safe(p.title)+' ('+stage(p)+')').join(' · ')+'</div>':'')+
@@ -72,7 +80,8 @@ function render(){
    ((t.checklist||[]).length?'<div class="meta">Checklist · '+t.checklist.filter(x=>x.done).length+'/'+t.checklist.length+'</div>'+t.checklist.map((x,i)=>'<label><input style="width:auto" type="checkbox" data-check="'+i+'" '+(x.done?'checked':'')+' '+(['Đang làm','Cần sửa','Sẵn sàng'].includes(s)?'':'disabled')+'> '+safe(x.text)+'</label>').join(''):'')+
    (['Đang làm','Cần sửa','Sẵn sàng'].includes(s)?'<label>Thêm mục checklist<input class="new-check"></label>'+action('add-check','Thêm mục'):'')+
    (t.feedback?'<p>Yêu cầu sửa: '+safe(t.feedback)+'</p>':'')+
-   (s==='Đang làm'?'<label>Kết quả<textarea class="result">'+safe(t.result)+'</textarea></label>':t.result?'<pre>'+safe(t.result)+'</pre>':'')+
+   ('<div class="io"><div><strong>Đầu vào</strong><pre>'+safe(t.input||'Chưa đính kèm')+'</pre></div><div><strong>Đầu ra</strong><small class="meta"> · '+safe(t.model||'Thủ công')+'</small></div>')+
+   (s==='Đang làm'?'<label>Kết quả<textarea class="result">'+safe(t.result)+'</textarea></label>':t.result?'<pre>'+safe(t.result)+'</pre>':'<p class="meta">Chưa có kết quả.</p>')+'</div>'+
    (review?'<label>Nhận xét duyệt<input class="feedback"></label>':'')+buttons+'</details>';
  }).join('')||'<p>Chưa có nhiệm vụ.</p>';
  renderMeetings();
@@ -80,11 +89,12 @@ function render(){
  $('notes').innerHTML=state.notes.slice().reverse().map(n=>'<details><summary>'+safe(n.title)+'</summary><pre>'+safe(n.body)+'</pre><div class="meta">'+safe(n.source)+'</div></details>').join('');
  $('log').innerHTML=state.events.slice(-12).reverse().map(e=>'<div class="log">'+new Date(e.at).toLocaleString('vi')+' · '+safe(e.text)+'</div>').join('');
 }
-$('floor').onclick=e=>{const b=e.target.closest('[data-room]');if(!b)return;const name=names[b.dataset.room];$('filter').value=$('filter').value===name?'':name;if(name!=='Giám đốc')$('owner').value=name;render()};
-$('assign').onsubmit=e=>{e.preventDefault();const data=new FormData(e.target),title=data.get('title').trim();if(!title)return;const role=data.get('role');state.tasks.push({id:crypto.randomUUID(),title,role,deps:data.getAll('deps'),refs:data.getAll('refs'),result:'',checklist:data.get('checklist').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(text=>({text,done:false})),status:'Chờ chạy'});e.target.reset();$('filter').value='';save('Giao việc cho '+role+' · '+title);walk('Điều phối',role);if(role!=='Điều phối')setTimeout(()=>walk(role,'Điều phối'),450)};
+$('floor').onclick=e=>{const b=e.target.closest('[data-room]');if(!b)return;const name=names[b.dataset.room];$('filter').value=$('filter').value===name?'':name;render()};
+$('assign').onsubmit=e=>{e.preventDefault();const data=new FormData(e.target),title=data.get('title').trim();if(!title)return;const role='Điều phối';state.tasks.push({id:crypto.randomUUID(),title,role,model:data.get('model'),input:String(data.get('input')||'').trim(),deps:data.getAll('deps'),refs:data.getAll('refs'),result:'',checklist:data.get('checklist').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(text=>({text,done:false})),status:'Chờ điều phối'});e.target.reset();$('filter').value='';save('Nhận vào hàng đợi Điều phối · '+title);walk('Điều phối','Giám đốc');if(role!=='Điều phối')setTimeout(()=>walk(role,'Điều phối'),450)};
 $('knowledge').onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));if(!data.title.trim()||!data.body.trim())return;state.notes.push({...data,id:crypto.randomUUID(),date:new Date().toISOString()});e.target.reset();save('Lưu kiến thức · '+data.title)};
 $('tasks').onclick=e=>{
  const b=e.target.closest('[data-action]');if(!b)return;const el=b.closest('details'),t=get(el.dataset.id),s=stage(t),a=b.dataset.action,reviewer=t.status==='Duyệt giám đốc'?'Giám đốc':'Điều phối';
+ if(a==='route'&&s==='Chờ điều phối'){const role=el.querySelector('.route-to').value;if(!names.slice(2).includes(role))return;t.role=role;t.status='Chờ chạy';save('Điều phối phân công · '+role+' · '+t.title);walk('Điều phối',role);setTimeout(()=>walk(role,'Điều phối'),450);return}
  if(a==='add-check'){const value=el.querySelector('.new-check').value.trim();if(!value)return;(t.checklist??=[]).push({text:value,done:false});save('Thêm mục checklist · '+t.title);return}
  if(a==='start'&&['Sẵn sàng','Cần sửa'].includes(s))t.status='Đang làm';
  else if(a==='submit'&&s==='Đang làm'){if((t.checklist||[]).some(x=>!x.done)){alert('Hoàn thành checklist trước khi gửi duyệt.');return}const result=el.querySelector('.result').value.trim();if(!result){alert('Nhập kết quả trước khi gửi duyệt.');return}t.result=result;t.status='Duyệt điều phối';t.feedback=''}
@@ -183,26 +193,19 @@ import * as T from 'https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.modul
 const view=document.getElementById('office3d'),canvas=view.querySelector('canvas');
 const gpu=new T.WebGLRenderer({canvas,antialias:true});
 gpu.setPixelRatio(Math.min(devicePixelRatio,2));gpu.shadowMap.enabled=true;gpu.shadowMap.type=T.PCFSoftShadowMap;
-const room=new T.Scene();room.background=new T.Color(0xf1e6d1);
+const room=new T.Scene();room.background=new T.Color(0xf1f3f7);
 const camera=new T.PerspectiveCamera(38,1,.1,110), aim=new T.Vector3(0,.25,0);
 room.add(new T.HemisphereLight(0xffffff,0xadb4ca,2.15));
 const sun=new T.DirectionalLight(0xfffaf2,2.2);sun.position.set(-6,11,3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13});sun.shadow.normalBias=.028;sun.shadow.bias=-.0003;room.add(sun);
 const material=color=>new T.MeshStandardMaterial({color,roughness:.68});
-const white=material(0xeac394),leg=material(0xb48257), screen=material(0x556274), lightScreen=material(0xcde6fe);
+const white=material(0xf8f9fa),leg=material(0xbfc5ce), screen=material(0x556274), lightScreen=material(0xcde6fe);
 function mesh(parent,geometry,mat,x,y,z){const m=new T.Mesh(geometry,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 const box=(p,w,h,d,m,x,y,z)=>mesh(p,new T.BoxGeometry(w,h,d),m,x,y,z);
 const ball=(p,r,m,x,y,z)=>mesh(p,new T.SphereGeometry(r,24,16),m,x,y,z);
-box(room,17,.24,12,material(0xe8c99e),0,-.145,0);
-const tileA=material(0xf6edcf),tileB=material(0xece4c0),tileGreen=material(0x99b48a);
-const tileGroups=[new T.InstancedMesh(new T.BoxGeometry(.665,.012,.655),tileA,225),new T.InstancedMesh(new T.BoxGeometry(.665,.012,.655),tileB,225),new T.InstancedMesh(new T.BoxGeometry(.14,.008,.14),tileGreen,225)];
-const tilePose=new T.Object3D(), tileIndex=[0,0,0];
-for(let x=0;x<25;x++)for(let z=0;z<18;z++){
- const group=(x+z)%2;tilePose.position.set((x-12)*.67,-.018,(z-8.5)*.66);tilePose.rotation.y=0;tilePose.updateMatrix();tileGroups[group].setMatrixAt(tileIndex[group]++,tilePose.matrix);
- if(group===0){tilePose.position.y=-.009;tilePose.rotation.y=Math.PI/4;tilePose.updateMatrix();tileGroups[2].setMatrixAt(tileIndex[2]++,tilePose.matrix)}
-}
-for(const group of tileGroups){group.receiveShadow=true;group.instanceMatrix.needsUpdate=true;room.add(group)}
-const border=material(0xa97351);
+box(room,17,.19,12,white,0,-.12,0);
+const grid=new T.GridHelper(20,20,0xe0e4eb,0xe0e4eb);grid.position.y=-.021;room.add(grid);
+const border=material(0x537df3);
 for(const x of [-8.45,8.45])box(room,.055,.025,12,border,x,0,0);
 for(const z of [-6,6])box(room,17,.025,.055,border,0,0,z);
 const colors3d=[0xe54e49,0x4d8ff1,0x35a971,0xb96ddd,0xe6ab16,0x35a9b8];
@@ -224,7 +227,7 @@ function desk(x,z,i){
  box(room,.66,.13,.65,leg,x+.8,.49,z+.7);
  box(room,.66,.55,.1,cobalt,x+.8,.71,z+1.02);
  box(room,.1,.42,.1,leg,x+.8,.22,z+.7);
- if(i%2===0){box(room,.25,.32,.23,material(0xebd5aa),x-.83,1.08,z-.2);ball(room,.16,material(0xbecabd),x-.83,1.32,z-.2)}
+ if(i%2===0){box(room,.25,.32,.23,white,x-.83,1.08,z-.2);ball(room,.16,material(0xbecabd),x-.83,1.32,z-.2)}
 }
 const labels=view.querySelector('.labels'),actors=[];
 function agent(i,x,z){
@@ -249,30 +252,12 @@ function agent(i,x,z){
 }
 home.forEach(([x,z],i)=>{desk(x,z,i);agent(i,x-1.37,z+.64)});
 
-const wall=material(0x9bbf9b), wood=material(0xc58f56), green=material(0x74a44e), pot=material(0xe0bc8f);
-const trimCream=material(0xf9e4bb), glass=material(0xb0d4ca), darkMint=material(0x759e78);
-box(room,16.8,1.03,.16,wall,0,.515,-5.87);
-box(room,.16,1.03,11.6,wall,-8.3,.515,0);
-box(room,16.8,.11,.21,trimCream,0,1.05,-5.87);
-box(room,.21,.11,11.6,trimCream,-8.3,1.05,0);
-box(room,16.8,.22,.16,wall,0,.11,5.87);
-box(room,.16,.22,11.6,wall,8.3,.11,0);
-for(const x of [-6,-2,2,6]){
- box(room,2.48,1.1,.1,wood,x,1.62,-5.86);
- box(room,2.26,.93,.11,glass,x,1.63,-5.81);
- for(const d of [-.73,0,.73])box(room,.048,.92,.14,wood,x+d,1.63,-5.81);
- box(room,2.3,.047,.15,wood,x,1.62,-5.8);
- box(room,2.59,.1,.26,trimCream,x,1.09,-5.77);
-}
-box(room,1.22,1.43,.16,wood,7.37,.72,5.86);
-box(room,.94,.92,.17,glass,7.37,.9,5.77);
-box(room,.05,.92,.19,wood,7.37,.9,5.73);
-box(room,1.19,.10,.64,darkMint,7.37,1.51,6.06);
-for(let n=0;n<5;n++)box(room,.115,.11,.64,trimCream,6.9+n*.235,1.51,6.06);
-box(room,17.35,.13,.82,material(0xd8c3a2),0,-.18,6.37);
-for(const z of [-4.8,-2.1,1.7,4.45]){box(room,.17,.74,.085,wood,-8.19,.62,z);box(room,.12,.53,.63,trimCream,-8.18,.65,z);}
+const wall=material(0xe2e8ef), wood=material(0xc2a384), green=material(0x73a47e), pot=material(0xe8d1bb);
+box(room,16.8,.68,.13,wall,0,.34,-5.87);
+box(room,.13,.68,11.6,wall,-8.3,.34,0);
+for(const x of [-6,-2,2,6]){box(room,2.45,1.4,.07,material(0xd6eafb),x,1.43,-5.86);box(room,.04,1.4,.09,white,x,1.43,-5.78);box(room,2.45,.045,.09,white,x,1.43,-5.78)}
 function plant(x,z){mesh(room,new T.CylinderGeometry(.23,.17,.37,14),pot,x,.185,z);for(const [dx,y,dz] of [[0,.52,0],[.12,.72,.07],[-.12,.68,-.04]])ball(room,.16,green,x+dx,y,z+dz)}
-for(const [x,z] of [[-7.7,-4.8],[7.3,-4.65],[7.35,4.8],[-7.55,4.85],[7.78,6.26],[5.94,6.30]])plant(x,z);
+for(const [x,z] of [[-7.7,-4.8],[7.3,-4.65],[7.35,4.8],[-7.55,4.85]])plant(x,z);
 box(room,3.2,.025,3.4,material(0xc0ded9),-6.85,.022,0);
 box(room,1.18,.14,2.6,wood,-6.7,.69,0);
 for(const z of [-.89,.89])box(room,.13,.61,.76,leg,-6.7,.32,z);
@@ -291,7 +276,7 @@ box(room,.98,.32,.54,wood,6.86,.17,1.31);
 box(room,.28,.045,.19,cobalt,6.76,.36,1.31);
 const meetingTag=document.createElement('span');meetingTag.className='agent3d';meetingTag.textContent='Phòng họp';labels.append(meetingTag);
 
-let az=.66,el=.77,dist=22,drag=null;
+let az=.53,el=.58,dist=22,drag=null;
 function position(){camera.position.set(Math.sin(az)*Math.cos(el)*dist,Math.sin(el)*dist+1,Math.cos(az)*Math.cos(el)*dist);camera.lookAt(aim)}
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();gpu.setSize(w,h,false)}
 new ResizeObserver(resize).observe(view);
@@ -302,7 +287,7 @@ function zoom(delta){dist=T.MathUtils.clamp(dist+delta,9,32);position()}
 canvas.addEventListener('wheel',e=>{if(!e.ctrlKey)e.preventDefault();else return;zoom(e.deltaY*.016)},{passive:false});
 view.querySelector('[data-zoom="in"]').onclick=()=>zoom(-2);
 view.querySelector('[data-zoom="out"]').onclick=()=>zoom(2);
-view.querySelector('[data-zoom="reset"]').onclick=()=>{az=.66;el=.77;dist=22;position()};
+view.querySelector('[data-zoom="reset"]').onclick=()=>{az=.53;el=.58;dist=22;position()};
 document.addEventListener('office-walk',e=>{
  const a=actors[names.indexOf(e.detail.from)],b=actors[names.indexOf(e.detail.to)];if(!a||!b||a===b||a.meeting)return;
  a.move={start:performance.now(),route:[[a.x,a.z],[a.x,0],[b.x,0],[b.x,b.z],[b.x,0],[a.x,0],[a.x,a.z]]};

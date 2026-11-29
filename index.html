@@ -20,9 +20,9 @@
 .room .doll{left:calc(51% - 38px);bottom:30px!important;z-index:3}.doll .head{background:radial-gradient(ellipse at 28% 18%,#fff6 0%,transparent 50%),linear-gradient(130deg,#ffdfc4,#d99c82 85%)}.doll .hair{display:block;background:var(--hair);height:18px}.doll .feet{background:#35364d;box-shadow:16px 0 #35364d}.collar{position:absolute;left:7px;top:1px;width:16px;height:13px;background:#fff3ea;clip-path:polygon(0 0,100% 0,69% 80%,50% 40%,31% 80%)}
 [data-room="0"] .body,[data-uniform="0"] .body{background:#343752}[data-room="0"] .collar:after,[data-uniform="0"] .collar:after{content:'';position:absolute;inset:0 6px;background:#c35270}[data-room="2"] .body,[data-uniform="2"] .body{background:linear-gradient(130deg,#fff,#b0d9d6)}[data-room="3"] .body,[data-uniform="3"] .body{background:repeating-linear-gradient(180deg,#b54577 0 4px,#e4769d 5px 6px)}[data-room="4"] .collar,[data-uniform="4"] .collar{background:#afcaff;clip-path:polygon(0 0,100% 0,86% 33%,57% 33%,57% 100%,43% 100%,43% 33%,14% 33%)}[data-room="5"] .body,[data-uniform="5"] .body{background:linear-gradient(90deg,#e9d3ae 14%,#926325 15% 85%,#e9d3ae 86%)}.walker .doll{bottom:0!important}
 @media(max-width:570px){.floor{padding:9px 5px;gap:48px 5px}.room{min-height:173px;padding:8px 4px}.room .outfit{font-size:9px}.desk{left:49%!important}.plant{display:none}.room .doll{left:calc(48% - 31px)}}
-</style>
+#office3d{display:none;position:relative;height:clamp(340px,49vw,620px);border-radius:18px;border:1px solid #ccd2e2;overflow:hidden;background:#f1f3f7;margin-bottom:12px}#office3d.ready{display:block}#office3d canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#office3d canvas:active{cursor:grabbing}.labels{position:absolute;inset:0;pointer-events:none}.agent3d{position:absolute;transform:translate(-50%,-100%);background:#fffffff0;white-space:nowrap;padding:3px 7px;border:1px solid #d9dce6;border-radius:8px;font-size:11px;color:#323854}.camera-buttons{position:absolute;right:12px;bottom:12px;display:flex;gap:5px}.camera-buttons button{background:#fff;color:#292641;padding:6px 10px;border:1px solid #c5c9d5;border-radius:8px;cursor:pointer}#office3d.ready+.floor{display:flex;gap:5px;padding:0;background:none;box-shadow:none;border:0;flex-wrap:wrap}#office3d.ready+.floor:before,#office3d.ready+.floor .room:before,#office3d.ready+.floor .room:after,#office3d.ready+.floor .furnish,#office3d.ready+.floor .room .doll,#office3d.ready+.floor .room small,#office3d.ready+.floor .desk-bubble{display:none}#office3d.ready+.floor .room{min-height:0;background:#fff;border:1px solid #d6d9e8;box-shadow:none;padding:6px 8px;display:flex;align-items:center;gap:5px}#office3d.ready+.floor .badge{position:static;padding:3px 6px;font-size:11px}</style>
 <header><b>Trạm Điều Phối AI</b><span>Chế độ thủ công · dữ liệu trình duyệt</span></header>
-<main><h1>Văn phòng điều hành</h1><p id="stats"></p><div class="levels"><span>Chuyên viên thực hiện</span><span>Điều phối duyệt</span><span>Giám đốc duyệt cuối</span></div><section class="floor" id="floor" aria-label="Sơ đồ văn phòng"></section>
+<main><h1>Văn phòng điều hành</h1><p id="stats"></p><div class="levels"><span>Chuyên viên thực hiện</span><span>Điều phối duyệt</span><span>Giám đốc duyệt cuối</span></div><section id="office3d" aria-label="Văn phòng 3D"><canvas aria-label="Cảnh 3D. Kéo để xoay và cuộn để thu phóng"></canvas><div class="labels" aria-hidden="true"></div><div class="camera-buttons"><button data-zoom="in" aria-label="Phóng gần">+</button><button data-zoom="out" aria-label="Thu xa">−</button><button data-zoom="reset">Góc mặc định</button></div></section><section class="floor" id="floor" aria-label="Sơ đồ văn phòng"></section>
 <div class="grid"><div class="stack"><section class="panel"><h2>Nhiệm vụ và phê duyệt</h2><label>Bộ lọc<select id="filter"></select></label><div id="tasks"></div></section><section class="panel"><h2>Phòng họp</h2><p class="meta">Lịch họp lập theo tình trạng công việc. Biên bản do người dùng nhập.</p><div id="meetings"></div></section><section class="panel"><h2>Trao đổi giữa các vai trò</h2><form id="exchange"><label>Nhiệm vụ<select id="exchangeTask" name="task" required></select></label><label>Người gửi<select id="exchangeFrom" name="from" required></select></label><label>Người nhận<select id="exchangeTo" name="to" required></select></label><label>Nội dung<textarea name="body" required maxlength="4000"></textarea></label><button class="action">Gửi trao đổi</button></form><div id="messages" aria-live="polite"></div></section><section class="panel"><h2>Nhật ký văn phòng</h2><div id="log"></div></section></div>
 <div class="stack"><section class="panel"><h2>Giao nhiệm vụ</h2><form id="assign"><label>Mục tiêu<textarea name="title" required></textarea></label><label>Checklist (mỗi dòng một mục)<textarea name="checklist" placeholder="Ví dụ: Kiểm tra nguồn"></textarea></label><label>Chuyên viên<select name="role" id="owner"></select></label><label>Việc cần hoàn thành trước<select multiple name="deps" id="deps"></select></label><label>Ghi chú liên quan<select multiple name="refs" id="refs"></select></label><button class="action">Giao việc</button></form></section><section class="panel"><h2>Kho kiến thức</h2><form id="knowledge"><label>Tiêu đề<input name="title" required></label><label>Kết luận<textarea name="body" required></textarea></label><label>Nguồn<input name="source"></label><button class="action">Lưu ghi chú</button></form><div id="notes"></div></section></div></div></main>
 <script>
@@ -107,6 +107,8 @@ $('tasks').onchange=e=>{
 };
 function walk(from,to){
  if(from===to||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ document.dispatchEvent(new CustomEvent('office-walk',{detail:{from,to}}));
+ if(document.getElementById('office3d').classList.contains('ready'))return;
  const floor=$('floor'), origin=floor.querySelector('[data-room="'+names.indexOf(from)+'"]'), target=floor.querySelector('[data-room="'+names.indexOf(to)+'"]');
  if(!origin||!target||origin.classList.contains('walking'))return;
  const bounds=floor.getBoundingClientRect();
@@ -167,5 +169,88 @@ organizeMeetings();localStorage.setItem(key,JSON.stringify(state));render();
 let round=0;
 const patrol=[['Nghiên cứu','Điều phối'],['Biên kịch','Dựng video'],['Phân tích','Điều phối']];
 setInterval(()=>{if(document.hidden||$('floor').querySelector('.walker'))return;const route=patrol[round++%patrol.length];if(!state.tasks.some(t=>t.role===route[0]&&t.status==='Đang làm'))walk(...route)},8500);
+</script>
+<script type="module">
+import * as T from 'https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.module.js';
+const view=document.getElementById('office3d'),canvas=view.querySelector('canvas');
+const gpu=new T.WebGLRenderer({canvas,antialias:true});
+gpu.setPixelRatio(Math.min(devicePixelRatio,2));gpu.shadowMap.enabled=true;gpu.shadowMap.type=T.PCFSoftShadowMap;
+const room=new T.Scene();room.background=new T.Color(0xf1f3f7);
+const camera=new T.PerspectiveCamera(38,1,.1,110), aim=new T.Vector3(0,.25,0);
+room.add(new T.HemisphereLight(0xffffff,0xadb4ca,2.15));
+const sun=new T.DirectionalLight(0xfffaf2,2.2);sun.position.set(-6,11,3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13});sun.shadow.normalBias=.028;sun.shadow.bias=-.0003;room.add(sun);
+const material=color=>new T.MeshStandardMaterial({color,roughness:.68});
+const white=material(0xf8f9fa),leg=material(0xbfc5ce), screen=material(0x556274), lightScreen=material(0xcde6fe);
+function mesh(parent,geometry,mat,x,y,z){const m=new T.Mesh(geometry,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+const box=(p,w,h,d,m,x,y,z)=>mesh(p,new T.BoxGeometry(w,h,d),m,x,y,z);
+const ball=(p,r,m,x,y,z)=>mesh(p,new T.SphereGeometry(r,24,16),m,x,y,z);
+box(room,17,.19,12,white,0,-.12,0);
+const grid=new T.GridHelper(20,20,0xe0e4eb,0xe0e4eb);grid.position.y=-.021;room.add(grid);
+const border=material(0x537df3);
+for(const x of [-8.45,8.45])box(room,.055,.025,12,border,x,0,0);
+for(const z of [-6,6])box(room,17,.025,.055,border,0,0,z);
+const colors3d=[0xe54e49,0x4d8ff1,0x35a971,0xb96ddd,0xe6ab16,0x35a9b8];
+const home=[[-5,-2.8],[0,-2.8],[5,-2.8],[-5,2.8],[0,2.8],[5,2.8]];
+function desk(x,z,i){
+ box(room,2.25,.13,1.02,white,x,.85,z);
+ for(const d of [-.96,.96])box(room,.13,.81,.82,leg,x+d,.41,z);
+ box(room,.96,.54,.09,screen,x,1.25,z-.26);
+ box(room,.86,.44,.012,lightScreen,x,1.25,z-.21);
+ box(room,.09,.18,.09,leg,x,.99,z-.26);
+ box(room,.62,.045,.25,leg,x,.93,z+.15);
+ box(room,.66,.13,.65,leg,x+.8,.49,z+.7);
+ box(room,.66,.55,.1,white,x+.8,.71,z+1.02);
+ box(room,.1,.42,.1,leg,x+.8,.22,z+.7);
+ if(i%2===0){box(room,.25,.32,.23,white,x-.83,1.08,z-.2);ball(room,.16,material(0xbecabd),x-.83,1.32,z-.2)}
+}
+const labels=view.querySelector('.labels'),actors=[];
+function agent(i,x,z){
+ const figure=new T.Group();figure.position.set(x,0,z);room.add(figure);
+ const color=material(colors3d[i]), trim=material(0xffffff), dark=material(0x31364c);
+ const head=ball(figure,.45,color,0,1.17,0);head.scale.set(1,.94,.91);
+ for(const a of [-.124,.124])ball(figure,.024,dark,a,1.158,.386);
+ const torso=mesh(figure,new T.CapsuleGeometry(.228,.22,5,16),color,0,.59,0);torso.scale.z=.81;
+ box(figure,.16,.11,.035,trim,0,.76,.168);
+ const feet=[];
+ for(const side of [-1,1]){const arm=mesh(figure,new T.CapsuleGeometry(.071,.2,4,10),color,side*.27,.6,0);arm.rotation.z=side*.28;
+ feet.push(mesh(figure,new T.CapsuleGeometry(.09,.17,5,12),color,side*.117,.22,0))}
+ const tag=document.createElement('span');tag.className='agent3d';labels.append(tag);
+ actors.push({figure,feet,tag,x,z,move:null});
+}
+home.forEach(([x,z],i)=>{desk(x,z,i);agent(i,x-1.37,z+.64)});
+box(room,2,.16,1.15,white,-6.6,.78,.06);
+for(const x of [-7.3,-5.9])box(room,.13,.74,.92,leg,x,.38,.06);
+let az=.53,el=.58,dist=22,drag=null;
+function position(){camera.position.set(Math.sin(az)*Math.cos(el)*dist,Math.sin(el)*dist+1,Math.cos(az)*Math.cos(el)*dist);camera.lookAt(aim)}
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();gpu.setSize(w,h,false)}
+new ResizeObserver(resize).observe(view);
+canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;az-=(e.clientX-drag[0])*.008;el=T.MathUtils.clamp(el+(e.clientY-drag[1])*.006,.22,1.29);drag=[e.clientX,e.clientY];position()});
+for(const kind of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(kind,()=>drag=null);
+function zoom(delta){dist=T.MathUtils.clamp(dist+delta,9,32);position()}
+canvas.addEventListener('wheel',e=>{if(!e.ctrlKey)e.preventDefault();else return;zoom(e.deltaY*.016)},{passive:false});
+view.querySelector('[data-zoom="in"]').onclick=()=>zoom(-2);
+view.querySelector('[data-zoom="out"]').onclick=()=>zoom(2);
+view.querySelector('[data-zoom="reset"]').onclick=()=>{az=.53;el=.58;dist=22;position()};
+document.addEventListener('office-walk',e=>{
+ const a=actors[names.indexOf(e.detail.from)],b=actors[names.indexOf(e.detail.to)];if(!a||!b||a===b)return;
+ a.move={start:performance.now(),route:[[a.x,a.z],[a.x,0],[b.x,0],[b.x,b.z],[b.x,0],[a.x,0],[a.x,a.z]]};
+});
+const marker=new T.Vector3();
+function draw(time){
+ for(const [i,a] of actors.entries()){
+  if(a.move){const p=Math.min(1,(time-a.move.start)/3600), k=Math.min(5,Math.floor(p*6)), f=p*6-k;
+   const [x,z]=a.move.route[k], [nx,nz]=a.move.route[k+1];a.figure.position.set(T.MathUtils.lerp(x,nx,f),0,T.MathUtils.lerp(z,nz,f));if(nx!==x||nz!==z)a.figure.rotation.y=Math.atan2(nx-x,nz-z);
+   a.feet.forEach((foot,j)=>foot.position.z=.14*Math.sin(time/75+j*Math.PI));if(p===1){a.move=null;a.figure.rotation.y=0;a.feet.forEach(foot=>foot.position.z=0)}
+  }
+  const badge=document.querySelector('[data-room="'+i+'"] .badge')?.textContent||'Đang rảnh';
+  const label=names[i]+' · '+badge;if(a.tag.textContent!==label)a.tag.textContent=label;
+  marker.copy(a.figure.position);marker.y=1.8;marker.project(camera);
+  a.tag.style.left=(marker.x*.5+.5)*100+'%';a.tag.style.top=(-marker.y*.5+.5)*100+'%';
+ }
+ gpu.render(room,camera);requestAnimationFrame(draw);
+}
+view.classList.add('ready');position();resize();requestAnimationFrame(draw);
 </script></html>
 

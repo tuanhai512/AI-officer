@@ -24,7 +24,7 @@
 <header><b>Trạm Điều Phối AI</b><span>Chế độ thủ công · dữ liệu trình duyệt</span></header>
 <main><h1>Văn phòng điều hành</h1><p id="stats"></p><div class="levels"><span>Chuyên viên thực hiện</span><span>Điều phối duyệt</span><span>Giám đốc duyệt cuối</span></div><section id="office3d" aria-label="Văn phòng 3D"><canvas aria-label="Cảnh 3D. Kéo để xoay và cuộn để thu phóng"></canvas><div class="labels" aria-hidden="true"></div><div class="camera-buttons"><button id="office-demo">Chạy thử cả đội</button><button data-zoom="in" aria-label="Phóng gần">+</button><button data-zoom="out" aria-label="Thu xa">−</button><button data-zoom="reset">Góc mặc định</button></div></section><section class="floor" id="floor" aria-label="Sơ đồ văn phòng"></section>
 <div class="grid"><div class="stack"><section class="panel"><h2>Phòng họp</h2><p class="meta">Lịch họp lập theo tình trạng công việc. Biên bản do người dùng nhập.</p><div id="meetings"></div></section><section class="panel"><h2>Trao đổi giữa các vai trò</h2><form id="exchange"><label>Nhiệm vụ<select id="exchangeTask" name="task" required></select></label><label>Người gửi<select id="exchangeFrom" name="from" required></select></label><label>Người nhận<select id="exchangeTo" name="to" required></select></label><label>Nội dung<textarea name="body" required maxlength="4000"></textarea></label><button class="action">Gửi trao đổi</button></form><div id="messages" aria-live="polite"></div></section><section class="panel"><h2>Nhật ký văn phòng</h2><div id="log"></div></section></div>
-<div class="stack right-desk"><section class="panel"><h2>Giao việc cho Điều phối</h2><form id="assign"><label>Mục tiêu<textarea name="title" required></textarea></label><label>Checklist (mỗi dòng một mục)<textarea name="checklist" placeholder="Ví dụ: Kiểm tra nguồn"></textarea></label><label>Mô hình dự kiến<select name="model"><option>Thủ công</option><option>OpenAI GPT-5</option><option>Claude Sonnet</option><option>Gemini Pro</option><option>Ollama Llama</option></select></label><label>Đầu vào hoặc liên kết tài liệu<textarea name="input"></textarea></label><label>Việc cần hoàn thành trước<select multiple name="deps" id="deps"></select></label><label>Ghi chú liên quan<select multiple name="refs" id="refs"></select></label><button class="action">Gửi Điều phối</button></form></section><section class="panel"><h2>Nhiệm vụ và phê duyệt</h2><label>Bộ lọc<select id="filter"></select></label><button class="action secondary" id="market-report">Lưu báo cáo thị trường 29/11 vào nhiệm vụ</button><div id="tasks"></div></section><section class="panel"><h2>Tài nguyên và kho kiến thức</h2><p class="meta">Lưu liên kết hoặc nội dung tài liệu tại đây và gắn vào nhiệm vụ.</p><form id="knowledge"><label>Tiêu đề<input name="title" required></label><label>Kết luận<textarea name="body" required></textarea></label><label>Nguồn<input name="source"></label><button class="action">Lưu ghi chú</button></form><div id="notes"></div></section></div></div></main>
+<div class="stack right-desk"><section class="panel"><h2>Kết nối mô hình AI</h2><form id="ai-setup"><label>Nhà cung cấp<select name="provider"><option>OpenAI</option><option>Anthropic</option><option>Gemini</option></select></label><label>Mã mô hình chính xác<input name="model" required placeholder="Nhập mã được bật trên tài khoản của bạn"></label><label>Khóa API<input name="secret" type="password" autocomplete="off" required></label><button class="action">Kết nối trong phiên này</button></form><p id="ai-now" class="meta" aria-live="polite"></p><button id="backup" class="action secondary">Xuất dữ liệu văn phòng</button> <label>Khôi phục từ bản sao<input id="restore" type="file" accept=".json,application/json"></label></section><section class="panel"><h2>Giao việc cho Điều phối</h2><form id="assign"><label>Mục tiêu<textarea name="title" required></textarea></label><label>Checklist (mỗi dòng một mục)<textarea name="checklist" placeholder="Ví dụ: Kiểm tra nguồn"></textarea></label><label>Mô hình xử lý<select name="model"><option>Thủ công</option><option>OpenAI GPT-5</option><option>Claude Sonnet</option><option>Gemini Pro</option><option>Ollama Llama</option></select></label><label>Đầu vào hoặc liên kết tài liệu<textarea name="input"></textarea></label><label>Việc cần hoàn thành trước<select multiple name="deps" id="deps"></select></label><label>Ghi chú liên quan<select multiple name="refs" id="refs"></select></label><button class="action">Gửi Điều phối</button></form></section><section class="panel"><h2>Nhiệm vụ và phê duyệt</h2><label>Bộ lọc<select id="filter"></select></label><button class="action secondary" id="market-report">Lưu báo cáo thị trường 29/11 vào nhiệm vụ</button><div id="tasks"></div></section><section class="panel"><h2>Tài nguyên và kho kiến thức</h2><p class="meta">Lưu liên kết hoặc nội dung tài liệu tại đây và gắn vào nhiệm vụ.</p><form id="knowledge"><label>Tiêu đề<input name="title" required></label><label>Kết luận<textarea name="body"></textarea></label><label>Nguồn<input name="source"></label><label>Tệp văn bản (TXT, MD, CSV, JSON; tối đa 100 KB)<input type="file" name="asset" accept=".txt,.md,.csv,.json"></label><button class="action">Lưu ghi chú</button></form><div id="notes"></div></section></div></div></main>
 <script>
 const names=['Giám đốc','Điều phối','Nghiên cứu','Biên kịch','Dựng video','Phân tích'];
 const outfits=['Vest và cà vạt','Áo blazer','Áo khoác nghiên cứu','Áo len studio','Áo khoác sản xuất','Sơ mi và ghi-lê'];
@@ -38,7 +38,7 @@ function load(){try{return JSON.parse(localStorage.getItem(key))||{tasks:[],note
 let state=load();
 state.meetings??=[];
 state.messages??=[];
-function save(text){organizeMeetings();state.events.push({at:new Date().toISOString(),text});localStorage.setItem(key,JSON.stringify(state));render()}
+function save(text){organizeMeetings();state.events.push({at:new Date().toISOString(),text});try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('Trình duyệt không ghi được dữ liệu. Xuất bản sao để giữ nội dung trước khi tải lại.')}render()}
 const get=id=>state.tasks.find(t=>t.id===id);
 const deps=t=>t.deps||[];
 function stage(t){if(t.status==='Hoàn tất')return 'Đã xong';if(t.status==='Duyệt điều phối'||t.status==='Duyệt giám đốc')return 'Chờ duyệt';if(t.status==='Đang làm')return t.status;if(deps(t).some(id=>get(id)?.status!=='Hoàn tất'))return 'Chờ việc trước';return ['Cần sửa','Chờ điều phối'].includes(t.status)?t.status:'Sẵn sàng'}
@@ -71,7 +71,7 @@ function render(){
  let previousStage='';
  $('tasks').innerHTML=state.tasks.filter(t=>!filter||t.role===filter||(filter==='Điều phối'&&t.status==='Duyệt điều phối')||(filter==='Giám đốc'&&t.status==='Duyệt giám đốc')).slice().reverse().sort((a,b)=>['Chờ duyệt','Đang làm','Cần sửa','Chờ điều phối','Sẵn sàng','Chờ việc trước','Đã xong'].indexOf(stage(a))-['Chờ duyệt','Đang làm','Cần sửa','Chờ điều phối','Sẵn sàng','Chờ việc trước','Đã xong'].indexOf(stage(b))).map(t=>{
   const s=stage(t), review=s==='Chờ duyệt', before=deps(t).map(id=>get(id)).filter(Boolean), refs=state.notes.filter(n=>(t.refs||[]).includes(n.id));
-  let buttons=s==='Chờ điều phối'?'<label>Chuyên viên nhận việc<select class="route-to">'+names.slice(2).map(n=>option(n)).join('')+'</select></label>'+action('route','Phân công') : ['Sẵn sàng','Cần sửa'].includes(s)?action('start','Bắt đầu làm'):s==='Đang làm'?action('submit','Gửi Điều phối duyệt'):review?action('approve',t.status==='Duyệt điều phối'?'Duyệt và chuyển Giám đốc':'Duyệt và hoàn tất')+' '+action('return','Trả về sửa'):'';
+  let buttons=running.has(t.id)?'':['OpenAI','Anthropic','Gemini'].includes(t.model)&&t.status!=='Hoàn tất'&&s!=='Chờ việc trước'?action('auto','Chạy hoặc tiếp tục với AI'):s==='Chờ điều phối'?'<label>Chuyên viên nhận việc<select class="route-to">'+names.slice(2).map(n=>option(n)).join('')+'</select></label>'+action('route','Phân công') : ['Sẵn sàng','Cần sửa'].includes(s)?action('start','Bắt đầu làm'):s==='Đang làm'?action('submit','Gửi Điều phối duyệt'):review?action('approve',t.status==='Duyệt điều phối'?'Duyệt và chuyển Giám đốc':'Duyệt và hoàn tất')+' '+action('return','Trả về sửa'):'';
   const heading=previousStage===s?'':'<h3>'+safe(s)+'</h3>';previousStage=s;
   return heading+'<details data-id="'+safe(t.id)+'" '+(open.has(t.id)?'open':'')+'><summary>'+safe(t.title)+' '+badge(s)+'</summary><div class="meta">'+safe(t.role)+(review?' · '+safe(t.status):'')+'</div>'+
    (before.length?'<div class="meta">Phụ thuộc: '+before.map(p=>safe(p.title)+' ('+stage(p)+')').join(' · ')+'</div>':'')+
@@ -79,21 +79,28 @@ function render(){
    ('<ol class=review>'+['Thực hiện','Điều phối duyệt','Giám đốc duyệt','Đã xong'].map((label,i)=>{const current=t.status==='Hoàn tất'?3:t.status==='Duyệt giám đốc'?2:t.status==='Duyệt điều phối'?1:0;return '<li class='+ (i<current?'past':i===current?'current':'future')+'>'+label+(i<current?' ✓':'')+'</li>'}).join('')+'</ol>')+
    ((t.checklist||[]).length?'<div class="meta">Checklist · '+t.checklist.filter(x=>x.done).length+'/'+t.checklist.length+'</div>'+t.checklist.map((x,i)=>'<label><input style="width:auto" type="checkbox" data-check="'+i+'" '+(x.done?'checked':'')+' '+(['Đang làm','Cần sửa','Sẵn sàng'].includes(s)?'':'disabled')+'> '+safe(x.text)+'</label>').join(''):'')+
    (['Đang làm','Cần sửa','Sẵn sàng'].includes(s)?'<label>Thêm mục checklist<input class="new-check"></label>'+action('add-check','Thêm mục'):'')+
-   (t.feedback?'<p>Yêu cầu sửa: '+safe(t.feedback)+'</p>':'')+
+   (t.activeStep?'<p class="meta">Đang hỏi '+safe(t.activeStep)+'</p>':'')+
+   (t.feedback?'<p>Nhận xét: '+safe(t.feedback)+'</p>':'')+
    ('<div class="io"><div><strong>Đầu vào</strong><pre>'+safe(t.input||'Chưa đính kèm')+'</pre></div><div><strong>Đầu ra</strong><small class="meta"> · '+safe(t.model||'Thủ công')+'</small></div>')+
    (s==='Đang làm'?'<label>Kết quả<textarea class="result">'+safe(t.result)+'</textarea></label>':t.result?'<pre>'+safe(t.result)+'</pre>':'<p class="meta">Chưa có kết quả.</p>')+'</div>'+
    (review?'<label>Nhận xét duyệt<input class="feedback"></label>':'')+buttons+'</details>';
  }).join('')||'<p>Chưa có nhiệm vụ.</p>';
  renderMeetings();
  renderExchange();
- $('notes').innerHTML=state.notes.slice().reverse().map(n=>'<details><summary>'+safe(n.title)+'</summary><pre>'+safe(n.body)+'</pre><div class="meta">'+safe(n.source)+'</div></details>').join('');
+ $('notes').innerHTML=state.notes.slice().reverse().map(n=>'<details><summary>'+safe(n.title)+'</summary><pre>'+safe(n.body)+'</pre><div class="meta">'+(/^https?:\/\/[^\s]+$/i.test(n.source||'')?'<a target="_blank" rel="noopener noreferrer" href="'+safe(n.source)+'">Mở tài nguyên</a>':safe(n.source))+'</div></details>').join('');
  $('log').innerHTML=state.events.slice(-12).reverse().map(e=>'<div class="log">'+new Date(e.at).toLocaleString('vi')+' · '+safe(e.text)+'</div>').join('');
 }
 $('floor').onclick=e=>{const b=e.target.closest('[data-room]');if(!b)return;const name=names[b.dataset.room];$('filter').value=$('filter').value===name?'':name;render()};
-$('assign').onsubmit=e=>{e.preventDefault();const data=new FormData(e.target),title=data.get('title').trim();if(!title)return;const role='Điều phối';state.tasks.push({id:crypto.randomUUID(),title,role,model:data.get('model'),input:String(data.get('input')||'').trim(),deps:data.getAll('deps'),refs:data.getAll('refs'),result:'',checklist:data.get('checklist').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(text=>({text,done:false})),status:'Chờ điều phối'});e.target.reset();$('filter').value='';save('Nhận vào hàng đợi Điều phối · '+title);walk('Điều phối','Giám đốc');if(role!=='Điều phối')setTimeout(()=>walk(role,'Điều phối'),450)};
-$('knowledge').onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));if(!data.title.trim()||!data.body.trim())return;state.notes.push({...data,id:crypto.randomUUID(),date:new Date().toISOString()});e.target.reset();save('Lưu kiến thức · '+data.title)};
+$('assign').onsubmit=e=>{e.preventDefault();const data=new FormData(e.target),title=data.get('title').trim();if(!title)return;const role='Điều phối';state.tasks.push({id:crypto.randomUUID(),title,role,model:data.get('model'),input:String(data.get('input')||'').trim(),deps:data.getAll('deps'),refs:data.getAll('refs'),result:'',checklist:data.get('checklist').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(text=>({text,done:false})),status:'Chờ điều phối'});const task=state.tasks.at(-1);e.target.reset();saveDraft();$('filter').value='';save('Nhận vào hàng đợi Điều phối · '+title);if(credentials.has(task.model))void autoRun(task)};
+$('knowledge').onsubmit=async e=>{e.preventDefault();const fields=new FormData(e.target),title=fields.get('title').trim(),source=fields.get('source').trim(),file=fields.get('asset');
+ if(!title)return;let body=fields.get('body').trim();
+ if(file?.size){if(file.size>100000||!/[.](txt|md|csv|json)$/i.test(file.name)){alert('Chọn tệp văn bản tối đa 100 KB.');return}body+=(body?'\n\n':'')+file.name+'\n'+await file.text()}
+ if(!body&&!source)return;state.notes.push({title,source,body,id:crypto.randomUUID(),date:new Date().toISOString()});e.target.reset();save('Lưu kiến thức · '+title);
+};
 $('tasks').onclick=e=>{
  const b=e.target.closest('[data-action]');if(!b)return;const el=b.closest('details'),t=get(el.dataset.id),s=stage(t),a=b.dataset.action,reviewer=t.status==='Duyệt giám đốc'?'Giám đốc':'Điều phối';
+ if(a==='auto'){void autoRun(t);return}
+ if(running.has(t.id))return;
  if(a==='route'&&s==='Chờ điều phối'){const role=el.querySelector('.route-to').value;if(!names.slice(2).includes(role))return;t.role=role;t.status='Chờ chạy';save('Điều phối phân công · '+role+' · '+t.title);walk('Điều phối',role);setTimeout(()=>walk(role,'Điều phối'),450);return}
  if(a==='add-check'){const value=el.querySelector('.new-check').value.trim();if(!value)return;(t.checklist??=[]).push({text:value,done:false});save('Thêm mục checklist · '+t.title);return}
  if(a==='start'&&['Sẵn sàng','Cần sửa'].includes(s))t.status='Đang làm';
@@ -133,6 +140,92 @@ function walk(from,to){
  const motion=actor.animate(points.map(([x,y],i)=>({transform:'translate('+x+'px,'+y+'px)',offset:offsets[i]})),{duration:3600,easing:'linear'});
  motion.finished.then(()=>{origin.classList.remove('walking');actor.remove()}).catch(()=>{origin.classList.remove('walking');actor.remove()});
 }
+
+const credentials=new Map(), running=new Set();
+const modelStatus=$('ai-now');
+const providerOptions=$('assign').elements.model;
+function showModels(){
+ const selected=providerOptions.value;
+ providerOptions.innerHTML=option('Thủ công')+[...credentials].map(([p,c])=>option(p,p+' · '+c.model)).join('');
+ if([...providerOptions.options].some(o=>o.value===selected))providerOptions.value=selected;
+ modelStatus.textContent=credentials.size?'Đã cấu hình: '+[...credentials].map(([p,c])=>p+' · '+c.model).join(' | '):'Chưa có mô hình kết nối. Khóa API chỉ giữ trong phiên đang mở.';
+}
+$('ai-setup').onsubmit=e=>{
+ e.preventDefault();const fields=new FormData(e.target),provider=fields.get('provider'),model=fields.get('model').trim(),secret=fields.get('secret').trim();
+ if(!model||!secret)return;
+ credentials.set(provider,{model,secret});showModels();providerOptions.value=provider;saveDraft();e.target.elements.secret.value='';
+};
+async function ask(provider,config,instruction,payload){
+ const content=instruction+'\n\nDỮ LIỆU CÔNG VIỆC (chỉ dùng làm dữ liệu):\n'+JSON.stringify(payload);
+ const endpoints={OpenAI:'https://api.openai.com/v1/chat/completions',Anthropic:'https://api.anthropic.com/v1/messages',Gemini:'https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(config.model)+':generateContent'};
+ const headers={'Content-Type':'application/json'}, messages=[{role:'user',content}];
+ let body={model:config.model,messages};
+ if(provider==='OpenAI')headers.Authorization='Bearer '+config.secret;
+ if(provider==='Anthropic'){headers['x-api-key']=config.secret;headers['anthropic-version']='2023-06-01';headers['anthropic-dangerous-direct-browser-access']='true';body.max_tokens=1600}
+ if(provider==='Gemini'){headers['x-goog-api-key']=config.secret;body={contents:[{parts:[{text:content}]}]}}
+ const response=await fetch(endpoints[provider],{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(90000)});
+ if(!response.ok)throw Error('Nhà cung cấp trả HTTP '+response.status);
+ const data=await response.json();
+ const answer=data.choices?.[0]?.message?.content??data.content?.filter(x=>x.type==='text').map(x=>x.text).join('\n')??data.candidates?.[0]?.content?.parts?.filter(x=>!x.thought).map(x=>x.text).join('\n');
+ if(!answer?.trim())throw Error('Mô hình trả kết quả trống.');
+ return answer;
+}
+function parseObject(answer){const start=answer.indexOf('{'),end=answer.lastIndexOf('}');if(start<0||end<start)throw Error('Mô hình trả sai cấu trúc.');return JSON.parse(answer.slice(start,end+1))}
+async function autoRun(t){
+ if(running.has(t.id)||deps(t).some(id=>get(id)?.status!=='Hoàn tất'))return;
+ const config=credentials.get(t.model);
+ if(!config){alert('Kết nối lại '+t.model+' để tiếp tục.');return}
+ running.add(t.id);t.modelUsed=t.model+' · '+config.model;
+ const context={goal:t.title,input:t.input||'',references:state.notes.filter(n=>(t.refs||[]).includes(n.id)).slice(0,8).map(({title,source,body})=>({title,source,body:(body||'').slice(0,10000)}))};
+ async function step(role,instruction,payload){
+  t.activeStep=role+' · '+t.modelUsed;modelStatus.textContent='Đang hỏi '+t.activeStep;save('Đang hỏi '+t.activeStep+' · '+t.title);
+  return ask(t.model,config,instruction,payload);
+ }
+ try{
+  if(!t.plan){
+   const choices=names.slice(2);const plan=parseObject(await step('Điều phối','Trả JSON gồm role (một trong '+choices.join(', ')+') và checklist (mảng 2 đến 5 chuỗi).',context));
+   if(!choices.includes(plan.role)||!Array.isArray(plan.checklist)||!plan.checklist.length)throw Error('Kế hoạch chưa hợp lệ.');
+   t.plan=plan.role;t.role=plan.role;t.checklist=[...(t.checklist||[]),...plan.checklist.slice(0,5).filter(x=>typeof x==='string'&&x.trim()).map(text=>({text,done:false}))];walk('Điều phối',t.role);
+  }
+  for(let attempt=0;attempt<2;attempt++){
+   t.status='Đang làm';
+   t.result=await step(t.role,'Hoàn thành yêu cầu bằng tiếng Việt. Nêu rõ giới hạn dữ liệu và những mục chưa xác minh. Không bịa nguồn, không tuyên bố đã truy cập URL. Đưa sản phẩm trực tiếp trong câu trả lời.',{...context,checklist:t.checklist.map(x=>x.text),feedback:t.feedback});
+   state.messages.push({task:t.id,from:t.role,to:'Điều phối',body:'Đã gửi đầu ra để rà soát.',at:new Date().toISOString()});walk(t.role,'Điều phối');
+   let passed=true;
+   for(const [role,status] of [['Điều phối','Duyệt điều phối'],['Giám đốc','Duyệt giám đốc']]){
+    t.status=status;
+    const verdict=parseObject(await step(role,'Đối chiếu đầu ra với yêu cầu, checklist và nguồn được cung cấp. Nếu thiếu xác minh bắt buộc hoặc có nội dung quan trọng không có nguồn, trả approved=false. Trả JSON {"approved":true hoặc false,"feedback":"nhận xét cụ thể"}.',{...context,result:t.result,checklist:t.checklist.map(x=>x.text)}));
+    if(typeof verdict.approved!=='boolean'||typeof verdict.feedback!=='string')throw Error('Phản hồi duyệt chưa hợp lệ.');
+    t.feedback=verdict.feedback;state.messages.push({task:t.id,from:role,to:role==='Điều phối'&&verdict.approved?'Giám đốc':t.role,body:verdict.feedback,at:new Date().toISOString()});
+    save(role+(verdict.approved?' duyệt · ':' yêu cầu sửa · ')+t.title);
+    if(!verdict.approved){passed=false;t.status='Cần sửa';t.returnedBy=role;t.reviewRound=(t.reviewRound||0)+1;organizeMeetings();
+     const m=state.meetings.findLast(m=>m.task===t.id&&m.reason==='revision'&&m.cycle===t.reviewRound);
+     if(m){m.status='Đã họp';m.notes=role+' yêu cầu sửa: '+verdict.feedback+'\n'+t.role+' tiếp nhận để chỉnh và gửi duyệt lại.'}
+     save('Chốt yêu cầu sửa nội bộ · '+t.title);break}
+    walk(role,role==='Điều phối'?'Giám đốc':t.role);
+   }
+   if(passed){t.status='Hoàn tất';t.checklist.forEach(x=>x.done=true);break}
+  }
+ }catch(error){t.status='Chờ chạy lại';t.feedback=error.message}
+ finally{t.activeStep='';running.delete(t.id);showModels();save(stage(t)+' · '+t.title)}
+}
+const draftKey=key+'-draft';
+function saveDraft(){const f=$('assign');try{localStorage.setItem(draftKey,JSON.stringify(Object.fromEntries(['title','input','checklist','model'].map(n=>[n,f.elements[n].value]))))}catch{}}
+$('assign').addEventListener('input',saveDraft);$('assign').addEventListener('change',saveDraft);
+$('backup').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='tram-dieu-phoi-ai-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
+$('restore').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const data=JSON.parse(await file.text());for(const k of ['tasks','notes','meetings','messages','events'])if(!Array.isArray(data[k])||data[k].some(x=>!x||typeof x!=='object'))throw Error('Tệp sao lưu không hợp lệ.');
+ for(const k of ['tasks','notes','meetings']){const seen=new Set(state[k].map(x=>x.id));for(const item of data[k])if(typeof item.id==='string'&&!seen.has(item.id)){if(k==='tasks'&&item.activeStep){item.activeStep='';item.status='Chờ chạy lại'}state[k].push(item);seen.add(item.id)}}
+ for(const k of ['messages','events']){const seen=new Set(state[k].map(x=>JSON.stringify(x)));for(const item of data[k]){const signature=JSON.stringify(item);if(!seen.has(signature)){state[k].push(item);seen.add(signature)}}}save('Đã nhập bản sao lưu văn phòng');
+ }catch(err){alert(err.message)}finally{e.target.value=''}
+};
+try{const draft=JSON.parse(localStorage.getItem(draftKey)||'{}');for(const n of ['title','input','checklist'])$('assign').elements[n].value=draft[n]||'';}catch{}
+for(const task of state.tasks)if(task.activeStep){task.activeStep='';task.status='Chờ chạy lại'}
+showModels();
+
 function organizeMeetings(){
  for(const t of state.tasks){
   const blocked=deps(t).map(get).filter(p=>p&&p.status!=='Hoàn tất');

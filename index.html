@@ -22,7 +22,7 @@
 @media(max-width:570px){.floor{padding:9px 5px;gap:48px 5px}.room{min-height:173px;padding:8px 4px}.room .outfit{font-size:9px}.desk{left:49%!important}.plant{display:none}.room .doll{left:calc(48% - 31px)}}
 #office3d{display:none;position:relative;height:clamp(340px,49vw,620px);border-radius:18px;border:1px solid #ccd2e2;overflow:hidden;background:#f1f3f7;margin-bottom:12px}#office3d.ready{display:block}#office3d canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#office3d canvas:active{cursor:grabbing}.labels{position:absolute;inset:0;pointer-events:none}.agent3d{position:absolute;transform:translate(-50%,-100%);background:#fffffff0;white-space:nowrap;padding:3px 7px;border:1px solid #d9dce6;border-radius:8px;font-size:11px;color:#323854}.camera-buttons{position:absolute;right:12px;bottom:12px;display:flex;gap:5px}.camera-buttons button{background:#fff;color:#292641;padding:6px 10px;border:1px solid #c5c9d5;border-radius:8px;cursor:pointer}#office3d.ready+.floor{display:flex;gap:5px;padding:0;background:none;box-shadow:none;border:0;flex-wrap:wrap}#office3d.ready+.floor:before,#office3d.ready+.floor .room:before,#office3d.ready+.floor .room:after,#office3d.ready+.floor .furnish,#office3d.ready+.floor .room .doll,#office3d.ready+.floor .room small,#office3d.ready+.floor .desk-bubble{display:none}#office3d.ready+.floor .room{min-height:0;background:#fff;border:1px solid #d6d9e8;box-shadow:none;padding:6px 8px;display:flex;align-items:center;gap:5px}#office3d.ready+.floor .badge{position:static;padding:3px 6px;font-size:11px}</style>
 <header><b>Trạm Điều Phối AI</b><span>Chế độ thủ công · dữ liệu trình duyệt</span></header>
-<main><h1>Văn phòng điều hành</h1><p id="stats"></p><div class="levels"><span>Chuyên viên thực hiện</span><span>Điều phối duyệt</span><span>Giám đốc duyệt cuối</span></div><section id="office3d" aria-label="Văn phòng 3D"><canvas aria-label="Cảnh 3D. Kéo để xoay và cuộn để thu phóng"></canvas><div class="labels" aria-hidden="true"></div><div class="camera-buttons"><button data-zoom="in" aria-label="Phóng gần">+</button><button data-zoom="out" aria-label="Thu xa">−</button><button data-zoom="reset">Góc mặc định</button></div></section><section class="floor" id="floor" aria-label="Sơ đồ văn phòng"></section>
+<main><h1>Văn phòng điều hành</h1><p id="stats"></p><div class="levels"><span>Chuyên viên thực hiện</span><span>Điều phối duyệt</span><span>Giám đốc duyệt cuối</span></div><section id="office3d" aria-label="Văn phòng 3D"><canvas aria-label="Cảnh 3D. Kéo để xoay và cuộn để thu phóng"></canvas><div class="labels" aria-hidden="true"></div><div class="camera-buttons"><button id="office-demo">Chạy thử cả đội</button><button data-zoom="in" aria-label="Phóng gần">+</button><button data-zoom="out" aria-label="Thu xa">−</button><button data-zoom="reset">Góc mặc định</button></div></section><section class="floor" id="floor" aria-label="Sơ đồ văn phòng"></section>
 <div class="grid"><div class="stack"><section class="panel"><h2>Nhiệm vụ và phê duyệt</h2><label>Bộ lọc<select id="filter"></select></label><div id="tasks"></div></section><section class="panel"><h2>Phòng họp</h2><p class="meta">Lịch họp lập theo tình trạng công việc. Biên bản do người dùng nhập.</p><div id="meetings"></div></section><section class="panel"><h2>Trao đổi giữa các vai trò</h2><form id="exchange"><label>Nhiệm vụ<select id="exchangeTask" name="task" required></select></label><label>Người gửi<select id="exchangeFrom" name="from" required></select></label><label>Người nhận<select id="exchangeTo" name="to" required></select></label><label>Nội dung<textarea name="body" required maxlength="4000"></textarea></label><button class="action">Gửi trao đổi</button></form><div id="messages" aria-live="polite"></div></section><section class="panel"><h2>Nhật ký văn phòng</h2><div id="log"></div></section></div>
 <div class="stack"><section class="panel"><h2>Giao nhiệm vụ</h2><form id="assign"><label>Mục tiêu<textarea name="title" required></textarea></label><label>Checklist (mỗi dòng một mục)<textarea name="checklist" placeholder="Ví dụ: Kiểm tra nguồn"></textarea></label><label>Chuyên viên<select name="role" id="owner"></select></label><label>Việc cần hoàn thành trước<select multiple name="deps" id="deps"></select></label><label>Ghi chú liên quan<select multiple name="refs" id="refs"></select></label><button class="action">Giao việc</button></form></section><section class="panel"><h2>Kho kiến thức</h2><form id="knowledge"><label>Tiêu đề<input name="title" required></label><label>Kết luận<textarea name="body" required></textarea></label><label>Nguồn<input name="source"></label><button class="action">Lưu ghi chú</button></form><div id="notes"></div></section></div></div></main>
 <script>
@@ -81,7 +81,7 @@ function render(){
  $('log').innerHTML=state.events.slice(-12).reverse().map(e=>'<div class="log">'+new Date(e.at).toLocaleString('vi')+' · '+safe(e.text)+'</div>').join('');
 }
 $('floor').onclick=e=>{const b=e.target.closest('[data-room]');if(!b)return;const name=names[b.dataset.room];$('filter').value=$('filter').value===name?'':name;if(name!=='Giám đốc')$('owner').value=name;render()};
-$('assign').onsubmit=e=>{e.preventDefault();const data=new FormData(e.target),title=data.get('title').trim();if(!title)return;const role=data.get('role');state.tasks.push({id:crypto.randomUUID(),title,role,deps:data.getAll('deps'),refs:data.getAll('refs'),result:'',checklist:data.get('checklist').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(text=>({text,done:false})),status:'Chờ chạy'});e.target.reset();$('filter').value='';save('Giao việc cho '+role+' · '+title);walk('Điều phối',role)};
+$('assign').onsubmit=e=>{e.preventDefault();const data=new FormData(e.target),title=data.get('title').trim();if(!title)return;const role=data.get('role');state.tasks.push({id:crypto.randomUUID(),title,role,deps:data.getAll('deps'),refs:data.getAll('refs'),result:'',checklist:data.get('checklist').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(text=>({text,done:false})),status:'Chờ chạy'});e.target.reset();$('filter').value='';save('Giao việc cho '+role+' · '+title);walk('Điều phối',role);if(role!=='Điều phối')setTimeout(()=>walk(role,'Điều phối'),450)};
 $('knowledge').onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));if(!data.title.trim()||!data.body.trim())return;state.notes.push({...data,id:crypto.randomUUID(),date:new Date().toISOString()});e.target.reset();save('Lưu kiến thức · '+data.title)};
 $('tasks').onclick=e=>{
  const b=e.target.closest('[data-action]');if(!b)return;const el=b.closest('details'),t=get(el.dataset.id),s=stage(t),a=b.dataset.action,reviewer=t.status==='Duyệt giám đốc'?'Giám đốc':'Điều phối';
@@ -175,7 +175,7 @@ $('exchange').onsubmit=e=>{
 };
 organizeMeetings();localStorage.setItem(key,JSON.stringify(state));render();
 let round=0;
-const patrol=[['Nghiên cứu','Điều phối'],['Biên kịch','Dựng video'],['Phân tích','Điều phối']];
+const patrol=names.map((name,i)=>[name,names[(i+1)%names.length]]);
 setInterval(()=>{if(document.hidden||$('floor').querySelector('.walker'))return;const route=patrol[round++%patrol.length];if(!state.tasks.some(t=>t.role===route[0]&&t.status==='Đang làm'))walk(...route)},8500);
 </script>
 <script type="module">
@@ -200,7 +200,14 @@ for(const x of [-8.45,8.45])box(room,.055,.025,12,border,x,0,0);
 for(const z of [-6,6])box(room,17,.025,.055,border,0,0,z);
 const colors3d=[0xe54e49,0x4d8ff1,0x35a971,0xb96ddd,0xe6ab16,0x35a9b8];
 const home=[[-5,-2.8],[0,-2.8],[5,-2.8],[-5,2.8],[0,2.8],[5,2.8]];
+const rugPalette=[0xf5dbd7,0xdce7fc,0xdcefe4,0xeadcf4,0xffedc6,0xd7eff1];
+const lightWood=material(0xe8c298), cabinet=material(0xc6cbdc), cobalt=material(0x899bd2);
 function desk(x,z,i){
+ box(room,3.5,.025,2.36,material(rugPalette[i]),x-.18,.012,z+.25);
+ box(room,.57,.59,.56,cabinet,x+.73,.31,z);
+ for(const y of [.21,.41])box(room,.22,.035,.05,screen,x+.73,y,z+.29);
+ box(room,.33,.06,.28,lightWood,x+.82,.95,z-.18);
+ box(room,.19,.05,.23,material(colors3d[i]),x+.82,1,z-.17);
  box(room,2.25,.13,1.02,white,x,.85,z);
  for(const d of [-.96,.96])box(room,.13,.81,.82,leg,x+d,.41,z);
  box(room,.96,.54,.09,screen,x,1.25,z-.26);
@@ -208,7 +215,7 @@ function desk(x,z,i){
  box(room,.09,.18,.09,leg,x,.99,z-.26);
  box(room,.62,.045,.25,leg,x,.93,z+.15);
  box(room,.66,.13,.65,leg,x+.8,.49,z+.7);
- box(room,.66,.55,.1,white,x+.8,.71,z+1.02);
+ box(room,.66,.55,.1,cobalt,x+.8,.71,z+1.02);
  box(room,.1,.42,.1,leg,x+.8,.22,z+.7);
  if(i%2===0){box(room,.25,.32,.23,white,x-.83,1.08,z-.2);ball(room,.16,material(0xbecabd),x-.83,1.32,z-.2)}
 }
@@ -250,6 +257,13 @@ for(const x of [-7.65,-5.73])for(const z of [-.87,0,.87]){
 box(room,.06,1.08,2.5,white,-8.15,1.06,0);
 box(room,.018,.035,1.64,material(0x79a8ca),-8.11,1.25,0);
 box(room,.018,.035,1.12,material(0x90b493),-8.11,.99,-.22);
+const couch=material(0x82a89d), cushion=material(0xe8bc83);
+box(room,2.2,.25,.74,couch,6.9,.34,.24);
+box(room,2.2,.52,.19,couch,6.9,.56,-.08);
+for(const x of [6.0,7.8])box(room,.22,.38,.74,couch,x,.48,.24);
+box(room,.36,.11,.33,cushion,7.28,.52,.28);
+box(room,.98,.32,.54,wood,6.86,.17,1.31);
+box(room,.28,.045,.19,cobalt,6.76,.36,1.31);
 const meetingTag=document.createElement('span');meetingTag.className='agent3d';meetingTag.textContent='Phòng họp';labels.append(meetingTag);
 
 let az=.53,el=.58,dist=22,drag=null;
@@ -278,6 +292,14 @@ document.addEventListener('office-meeting',e=>{
   a.move={start:performance.now(),single:true,route:[[a.figure.position.x,a.figure.position.z],[a.figure.position.x,0],[x,0],[x,z]]};
  }
 });
+const demoButton=document.getElementById('office-demo');
+demoButton.onclick=()=>{
+ if(state.meetings.some(m=>m.status==='Đang họp')){alert('Kết thúc cuộc họp trước khi chạy thử.');return}
+ demoButton.disabled=true;demoButton.textContent='Đội đang di chuyển';
+ const moves=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]];
+ moves.forEach(([a,b],i)=>setTimeout(()=>document.dispatchEvent(new CustomEvent('office-walk',{detail:{from:names[a],to:names[b]}})),i*350));
+ setTimeout(()=>{demoButton.disabled=false;demoButton.textContent='Chạy thử cả đội'},5550);
+};
 const marker=new T.Vector3();
 function draw(time){
  for(const [i,a] of actors.entries()){
